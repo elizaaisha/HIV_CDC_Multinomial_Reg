@@ -143,7 +143,7 @@ ul.task-list li input[type="checkbox"] {
 <li><p><strong>Multinomial Logistic Regression:</strong></p>
 <ul>
 <li><p><strong>Dependent Variable</strong>: Place of death (4 categories, with inpatient as the reference).</p></li>
-<li><p><strong>Independent Variables</strong>: Age group (20–34, 35–49, 50–64, ≥65), sex, race (White, Black, American Indian, Asian/Pacific Islander), Hispanic origin (Hispanic, non-Hispanic), and urbanization level (Large Metro, Medium Metro, etc.).</p></li>
+<li><p><strong>Independent Variables</strong>: Age group (20–34, 35–49, ≥50), sex, race (White, Black), Hispanic origin (Hispanic, non-Hispanic), and urbanization level (Large Metro, Medium Metro, etc.).</p></li>
 <li><p><strong>Model Assumptions</strong>: Checked for multicollinearity (variance inflation factor &lt;2) and independence of irrelevant alternatives (IIA) via Hausman-McFadden test.</p></li>
 </ul></li>
 <li><p><strong>Reporting:</strong> Results expressed as odds ratios (ORs) with 95% confidence intervals (CIs). Statistical significance set at p&lt;0.05.</p></li>
@@ -155,34 +155,33 @@ ul.task-list li input[type="checkbox"] {
 <h2 class="anchored" data-anchor-id="multinomial-logistic-regression">Multinomial Logistic Regression:</h2>
 <div class="cell">
 <div class="cell-output cell-output-stdout">
-<pre><code># weights:  44 (30 variable)
-initial  value 301880.846372 
-iter  10 value 269931.878679
-iter  20 value 265449.540597
-iter  30 value 237000.393630
-iter  40 value 227936.299377
-iter  50 value 227445.351205
-final  value 227444.706472 
+<pre><code># weights:  36 (24 variable)
+initial  value 300179.863191 
+iter  10 value 269124.470155
+iter  20 value 264933.675740
+iter  30 value 231879.823470
+iter  40 value 226741.036269
+final  value 226741.016313 
 converged</code></pre>
 </div>
 <div class="cell-output-display">
-<div id="antbehkwmx" style="padding-left:0px;padding-right:0px;padding-top:10px;padding-bottom:10px;overflow-x:auto;overflow-y:auto;width:auto;height:auto;">
-<style>#antbehkwmx table {
+<div id="cwitjfpnvq" style="padding-left:0px;padding-right:0px;padding-top:10px;padding-bottom:10px;overflow-x:auto;overflow-y:auto;width:auto;height:auto;">
+<style>#cwitjfpnvq table {
   font-family: system-ui, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji';
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
 
-#antbehkwmx thead, #antbehkwmx tbody, #antbehkwmx tfoot, #antbehkwmx tr, #antbehkwmx td, #antbehkwmx th {
+#cwitjfpnvq thead, #cwitjfpnvq tbody, #cwitjfpnvq tfoot, #cwitjfpnvq tr, #cwitjfpnvq td, #cwitjfpnvq th {
   border-style: none;
 }
 
-#antbehkwmx p {
+#cwitjfpnvq p {
   margin: 0;
   padding: 0;
 }
 
-#antbehkwmx .gt_table {
+#cwitjfpnvq .gt_table {
   display: table;
   border-collapse: collapse;
   line-height: normal;
@@ -208,12 +207,12 @@ converged</code></pre>
   border-left-color: #D3D3D3;
 }
 
-#antbehkwmx .gt_caption {
+#cwitjfpnvq .gt_caption {
   padding-top: 4px;
   padding-bottom: 4px;
 }
 
-#antbehkwmx .gt_title {
+#cwitjfpnvq .gt_title {
   color: #333333;
   font-size: 125%;
   font-weight: initial;
@@ -225,7 +224,7 @@ converged</code></pre>
   border-bottom-width: 0;
 }
 
-#antbehkwmx .gt_subtitle {
+#cwitjfpnvq .gt_subtitle {
   color: #333333;
   font-size: 85%;
   font-weight: initial;
@@ -237,7 +236,7 @@ converged</code></pre>
   border-top-width: 0;
 }
 
-#antbehkwmx .gt_heading {
+#cwitjfpnvq .gt_heading {
   background-color: #FFFFFF;
   text-align: center;
   border-bottom-color: #FFFFFF;
@@ -249,13 +248,13 @@ converged</code></pre>
   border-right-color: #D3D3D3;
 }
 
-#antbehkwmx .gt_bottom_border {
+#cwitjfpnvq .gt_bottom_border {
   border-bottom-style: solid;
   border-bottom-width: 2px;
   border-bottom-color: #D3D3D3;
 }
 
-#antbehkwmx .gt_col_headings {
+#cwitjfpnvq .gt_col_headings {
   border-top-style: solid;
   border-top-width: 2px;
   border-top-color: #D3D3D3;
@@ -270,7 +269,7 @@ converged</code></pre>
   border-right-color: #D3D3D3;
 }
 
-#antbehkwmx .gt_col_heading {
+#cwitjfpnvq .gt_col_heading {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -290,7 +289,7 @@ converged</code></pre>
   overflow-x: hidden;
 }
 
-#antbehkwmx .gt_column_spanner_outer {
+#cwitjfpnvq .gt_column_spanner_outer {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -302,15 +301,15 @@ converged</code></pre>
   padding-right: 4px;
 }
 
-#antbehkwmx .gt_column_spanner_outer:first-child {
+#cwitjfpnvq .gt_column_spanner_outer:first-child {
   padding-left: 0;
 }
 
-#antbehkwmx .gt_column_spanner_outer:last-child {
+#cwitjfpnvq .gt_column_spanner_outer:last-child {
   padding-right: 0;
 }
 
-#antbehkwmx .gt_column_spanner {
+#cwitjfpnvq .gt_column_spanner {
   border-bottom-style: solid;
   border-bottom-width: 2px;
   border-bottom-color: #D3D3D3;
@@ -322,11 +321,11 @@ converged</code></pre>
   width: 100%;
 }
 
-#antbehkwmx .gt_spanner_row {
+#cwitjfpnvq .gt_spanner_row {
   border-bottom-style: hidden;
 }
 
-#antbehkwmx .gt_group_heading {
+#cwitjfpnvq .gt_group_heading {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -352,7 +351,7 @@ converged</code></pre>
   text-align: left;
 }
 
-#antbehkwmx .gt_empty_group_heading {
+#cwitjfpnvq .gt_empty_group_heading {
   padding: 0.5px;
   color: #333333;
   background-color: #FFFFFF;
@@ -367,15 +366,15 @@ converged</code></pre>
   vertical-align: middle;
 }
 
-#antbehkwmx .gt_from_md > :first-child {
+#cwitjfpnvq .gt_from_md > :first-child {
   margin-top: 0;
 }
 
-#antbehkwmx .gt_from_md > :last-child {
+#cwitjfpnvq .gt_from_md > :last-child {
   margin-bottom: 0;
 }
 
-#antbehkwmx .gt_row {
+#cwitjfpnvq .gt_row {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -394,7 +393,7 @@ converged</code></pre>
   overflow-x: hidden;
 }
 
-#antbehkwmx .gt_stub {
+#cwitjfpnvq .gt_stub {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -407,7 +406,7 @@ converged</code></pre>
   padding-right: 5px;
 }
 
-#antbehkwmx .gt_stub_row_group {
+#cwitjfpnvq .gt_stub_row_group {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -421,15 +420,15 @@ converged</code></pre>
   vertical-align: top;
 }
 
-#antbehkwmx .gt_row_group_first td {
+#cwitjfpnvq .gt_row_group_first td {
   border-top-width: 2px;
 }
 
-#antbehkwmx .gt_row_group_first th {
+#cwitjfpnvq .gt_row_group_first th {
   border-top-width: 2px;
 }
 
-#antbehkwmx .gt_summary_row {
+#cwitjfpnvq .gt_summary_row {
   color: #333333;
   background-color: #FFFFFF;
   text-transform: inherit;
@@ -439,16 +438,16 @@ converged</code></pre>
   padding-right: 5px;
 }
 
-#antbehkwmx .gt_first_summary_row {
+#cwitjfpnvq .gt_first_summary_row {
   border-top-style: solid;
   border-top-color: #D3D3D3;
 }
 
-#antbehkwmx .gt_first_summary_row.thick {
+#cwitjfpnvq .gt_first_summary_row.thick {
   border-top-width: 2px;
 }
 
-#antbehkwmx .gt_last_summary_row {
+#cwitjfpnvq .gt_last_summary_row {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -458,7 +457,7 @@ converged</code></pre>
   border-bottom-color: #D3D3D3;
 }
 
-#antbehkwmx .gt_grand_summary_row {
+#cwitjfpnvq .gt_grand_summary_row {
   color: #333333;
   background-color: #FFFFFF;
   text-transform: inherit;
@@ -468,7 +467,7 @@ converged</code></pre>
   padding-right: 5px;
 }
 
-#antbehkwmx .gt_first_grand_summary_row {
+#cwitjfpnvq .gt_first_grand_summary_row {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -478,7 +477,7 @@ converged</code></pre>
   border-top-color: #D3D3D3;
 }
 
-#antbehkwmx .gt_last_grand_summary_row_top {
+#cwitjfpnvq .gt_last_grand_summary_row_top {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -488,11 +487,11 @@ converged</code></pre>
   border-bottom-color: #D3D3D3;
 }
 
-#antbehkwmx .gt_striped {
+#cwitjfpnvq .gt_striped {
   background-color: rgba(128, 128, 128, 0.05);
 }
 
-#antbehkwmx .gt_table_body {
+#cwitjfpnvq .gt_table_body {
   border-top-style: solid;
   border-top-width: 2px;
   border-top-color: #D3D3D3;
@@ -501,7 +500,7 @@ converged</code></pre>
   border-bottom-color: #D3D3D3;
 }
 
-#antbehkwmx .gt_footnotes {
+#cwitjfpnvq .gt_footnotes {
   color: #333333;
   background-color: #FFFFFF;
   border-bottom-style: none;
@@ -515,7 +514,7 @@ converged</code></pre>
   border-right-color: #D3D3D3;
 }
 
-#antbehkwmx .gt_footnote {
+#cwitjfpnvq .gt_footnote {
   margin: 0px;
   font-size: 90%;
   padding-top: 4px;
@@ -524,7 +523,7 @@ converged</code></pre>
   padding-right: 5px;
 }
 
-#antbehkwmx .gt_sourcenotes {
+#cwitjfpnvq .gt_sourcenotes {
   color: #333333;
   background-color: #FFFFFF;
   border-bottom-style: none;
@@ -538,7 +537,7 @@ converged</code></pre>
   border-right-color: #D3D3D3;
 }
 
-#antbehkwmx .gt_sourcenote {
+#cwitjfpnvq .gt_sourcenote {
   font-size: 90%;
   padding-top: 4px;
   padding-bottom: 4px;
@@ -546,72 +545,72 @@ converged</code></pre>
   padding-right: 5px;
 }
 
-#antbehkwmx .gt_left {
+#cwitjfpnvq .gt_left {
   text-align: left;
 }
 
-#antbehkwmx .gt_center {
+#cwitjfpnvq .gt_center {
   text-align: center;
 }
 
-#antbehkwmx .gt_right {
+#cwitjfpnvq .gt_right {
   text-align: right;
   font-variant-numeric: tabular-nums;
 }
 
-#antbehkwmx .gt_font_normal {
+#cwitjfpnvq .gt_font_normal {
   font-weight: normal;
 }
 
-#antbehkwmx .gt_font_bold {
+#cwitjfpnvq .gt_font_bold {
   font-weight: bold;
 }
 
-#antbehkwmx .gt_font_italic {
+#cwitjfpnvq .gt_font_italic {
   font-style: italic;
 }
 
-#antbehkwmx .gt_super {
+#cwitjfpnvq .gt_super {
   font-size: 65%;
 }
 
-#antbehkwmx .gt_footnote_marks {
+#cwitjfpnvq .gt_footnote_marks {
   font-size: 75%;
   vertical-align: 0.4em;
   position: initial;
 }
 
-#antbehkwmx .gt_asterisk {
+#cwitjfpnvq .gt_asterisk {
   font-size: 100%;
   vertical-align: 0;
 }
 
-#antbehkwmx .gt_indent_1 {
+#cwitjfpnvq .gt_indent_1 {
   text-indent: 5px;
 }
 
-#antbehkwmx .gt_indent_2 {
+#cwitjfpnvq .gt_indent_2 {
   text-indent: 10px;
 }
 
-#antbehkwmx .gt_indent_3 {
+#cwitjfpnvq .gt_indent_3 {
   text-indent: 15px;
 }
 
-#antbehkwmx .gt_indent_4 {
+#cwitjfpnvq .gt_indent_4 {
   text-indent: 20px;
 }
 
-#antbehkwmx .gt_indent_5 {
+#cwitjfpnvq .gt_indent_5 {
   text-indent: 25px;
 }
 
-#antbehkwmx .katex-display {
+#cwitjfpnvq .katex-display {
   display: inline-flex !important;
   margin-bottom: 0.75em !important;
 }
 
-#antbehkwmx div.Reactable > div.rt-table > div.rt-thead > div.rt-tr.rt-tr-group-header > div.rt-th-group:after {
+#cwitjfpnvq div.Reactable > div.rt-table > div.rt-thead > div.rt-tr.rt-tr-group-header > div.rt-th-group:after {
   height: 0px !important;
 }
 </style>
@@ -641,83 +640,73 @@ converged</code></pre>
 </td>
 </tr>
 <tr class="odd">
-<td class="gt_row gt_left" headers="Decedent's home  label">&nbsp;&nbsp;&nbsp;&nbsp;65+</td>
+<td class="gt_row gt_left" headers="Decedent's home  label">&nbsp;&nbsp;&nbsp;&nbsp;20-34</td>
 <td class="gt_row gt_center" headers="Decedent's home  estimate">—</td>
 <td class="gt_row gt_center" headers="Decedent's home  p.value"><br>
 </td>
 </tr>
 <tr class="even">
-<td class="gt_row gt_left" headers="Decedent's home  label">&nbsp;&nbsp;&nbsp;&nbsp;20-34</td>
-<td class="gt_row gt_center" headers="Decedent's home  estimate">1.66 (1.14 to 2.43)</td>
-<td class="gt_row gt_center" headers="Decedent's home  p.value">0.009</td>
+<td class="gt_row gt_left" headers="Decedent's home  label">&nbsp;&nbsp;&nbsp;&nbsp;35-49</td>
+<td class="gt_row gt_center" headers="Decedent's home  estimate">1.15 (1.11 to 1.19)</td>
+<td class="gt_row gt_center" headers="Decedent's home  p.value">&lt;0.001</td>
 </tr>
 <tr class="odd">
-<td class="gt_row gt_left" headers="Decedent's home  label">&nbsp;&nbsp;&nbsp;&nbsp;35-49</td>
-<td class="gt_row gt_center" headers="Decedent's home  estimate">1.92 (1.31 to 2.80)</td>
+<td class="gt_row gt_left" headers="Decedent's home  label">&nbsp;&nbsp;&nbsp;&nbsp;50+</td>
+<td class="gt_row gt_center" headers="Decedent's home  estimate">1.42 (1.36 to 1.47)</td>
 <td class="gt_row gt_center" headers="Decedent's home  p.value">&lt;0.001</td>
 </tr>
 <tr class="even">
-<td class="gt_row gt_left" headers="Decedent's home  label">&nbsp;&nbsp;&nbsp;&nbsp;50-64</td>
-<td class="gt_row gt_center" headers="Decedent's home  estimate">2.37 (1.62 to 3.46)</td>
-<td class="gt_row gt_center" headers="Decedent's home  p.value">&lt;0.001</td>
-</tr>
-<tr class="odd">
 <td class="gt_row gt_left" headers="Decedent's home  label">Sex</td>
 <td class="gt_row gt_center" headers="Decedent's home  estimate"><br>
 </td>
 <td class="gt_row gt_center" headers="Decedent's home  p.value"><br>
 </td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td class="gt_row gt_left" headers="Decedent's home  label">&nbsp;&nbsp;&nbsp;&nbsp;Female</td>
 <td class="gt_row gt_center" headers="Decedent's home  estimate">—</td>
 <td class="gt_row gt_center" headers="Decedent's home  p.value"><br>
 </td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td class="gt_row gt_left" headers="Decedent's home  label">&nbsp;&nbsp;&nbsp;&nbsp;Male</td>
-<td class="gt_row gt_center" headers="Decedent's home  estimate">1.23 (1.20 to 1.26)</td>
+<td class="gt_row gt_center" headers="Decedent's home  estimate">1.23 (1.19 to 1.26)</td>
 <td class="gt_row gt_center" headers="Decedent's home  p.value">&lt;0.001</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td class="gt_row gt_left" headers="Decedent's home  label">Hispanic Origin</td>
 <td class="gt_row gt_center" headers="Decedent's home  estimate"><br>
 </td>
 <td class="gt_row gt_center" headers="Decedent's home  p.value"><br>
 </td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td class="gt_row gt_left" headers="Decedent's home  label">&nbsp;&nbsp;&nbsp;&nbsp;Non-Hispanic</td>
 <td class="gt_row gt_center" headers="Decedent's home  estimate">—</td>
 <td class="gt_row gt_center" headers="Decedent's home  p.value"><br>
 </td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td class="gt_row gt_left" headers="Decedent's home  label">&nbsp;&nbsp;&nbsp;&nbsp;Hispanic</td>
 <td class="gt_row gt_center" headers="Decedent's home  estimate">0.48 (0.46 to 0.49)</td>
 <td class="gt_row gt_center" headers="Decedent's home  p.value">&lt;0.001</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td class="gt_row gt_left" headers="Decedent's home  label">Race</td>
 <td class="gt_row gt_center" headers="Decedent's home  estimate"><br>
 </td>
 <td class="gt_row gt_center" headers="Decedent's home  p.value"><br>
 </td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td class="gt_row gt_left" headers="Decedent's home  label">&nbsp;&nbsp;&nbsp;&nbsp;White</td>
 <td class="gt_row gt_center" headers="Decedent's home  estimate">—</td>
 <td class="gt_row gt_center" headers="Decedent's home  p.value"><br>
 </td>
 </tr>
-<tr class="odd">
-<td class="gt_row gt_left" headers="Decedent's home  label">&nbsp;&nbsp;&nbsp;&nbsp;Asian or Pacific Islander</td>
-<td class="gt_row gt_center" headers="Decedent's home  estimate">0.44 (0.38 to 0.51)</td>
-<td class="gt_row gt_center" headers="Decedent's home  p.value">&lt;0.001</td>
-</tr>
 <tr class="even">
 <td class="gt_row gt_left" headers="Decedent's home  label">&nbsp;&nbsp;&nbsp;&nbsp;Black</td>
-<td class="gt_row gt_center" headers="Decedent's home  estimate">0.51 (0.49 to 0.52)</td>
+<td class="gt_row gt_center" headers="Decedent's home  estimate">0.50 (0.49 to 0.52)</td>
 <td class="gt_row gt_center" headers="Decedent's home  p.value">&lt;0.001</td>
 </tr>
 <tr class="odd">
@@ -735,7 +724,7 @@ converged</code></pre>
 </tr>
 <tr class="odd">
 <td class="gt_row gt_left" headers="Decedent's home  label">&nbsp;&nbsp;&nbsp;&nbsp;Medium Metro</td>
-<td class="gt_row gt_center" headers="Decedent's home  estimate">1.45 (1.41 to 1.48)</td>
+<td class="gt_row gt_center" headers="Decedent's home  estimate">1.45 (1.41 to 1.49)</td>
 <td class="gt_row gt_center" headers="Decedent's home  p.value">&lt;0.001</td>
 </tr>
 <tr class="even">
@@ -754,79 +743,69 @@ converged</code></pre>
 </td>
 </tr>
 <tr class="odd">
-<td class="gt_row gt_left" headers="Hospice or Nursing Facility  label">&nbsp;&nbsp;&nbsp;&nbsp;65+</td>
+<td class="gt_row gt_left" headers="Hospice or Nursing Facility  label">&nbsp;&nbsp;&nbsp;&nbsp;20-34</td>
 <td class="gt_row gt_center" headers="Hospice or Nursing Facility  estimate">—</td>
 <td class="gt_row gt_center" headers="Hospice or Nursing Facility  p.value"><br>
 </td>
 </tr>
 <tr class="even">
-<td class="gt_row gt_left" headers="Hospice or Nursing Facility  label">&nbsp;&nbsp;&nbsp;&nbsp;20-34</td>
-<td class="gt_row gt_center" headers="Hospice or Nursing Facility  estimate">233,351,196 (226,148,336 to 240,783,468)</td>
+<td class="gt_row gt_left" headers="Hospice or Nursing Facility  label">&nbsp;&nbsp;&nbsp;&nbsp;35-49</td>
+<td class="gt_row gt_center" headers="Hospice or Nursing Facility  estimate">1.51 (1.45 to 1.58)</td>
 <td class="gt_row gt_center" headers="Hospice or Nursing Facility  p.value">&lt;0.001</td>
 </tr>
 <tr class="odd">
-<td class="gt_row gt_left" headers="Hospice or Nursing Facility  label">&nbsp;&nbsp;&nbsp;&nbsp;35-49</td>
-<td class="gt_row gt_center" headers="Hospice or Nursing Facility  estimate">354,241,697 (347,817,729 to 360,784,311)</td>
+<td class="gt_row gt_left" headers="Hospice or Nursing Facility  label">&nbsp;&nbsp;&nbsp;&nbsp;50+</td>
+<td class="gt_row gt_center" headers="Hospice or Nursing Facility  estimate">2.04 (1.96 to 2.13)</td>
 <td class="gt_row gt_center" headers="Hospice or Nursing Facility  p.value">&lt;0.001</td>
 </tr>
 <tr class="even">
-<td class="gt_row gt_left" headers="Hospice or Nursing Facility  label">&nbsp;&nbsp;&nbsp;&nbsp;50-64</td>
-<td class="gt_row gt_center" headers="Hospice or Nursing Facility  estimate">480,718,377 (471,775,361 to 489,830,919)</td>
-<td class="gt_row gt_center" headers="Hospice or Nursing Facility  p.value">&lt;0.001</td>
-</tr>
-<tr class="odd">
 <td class="gt_row gt_left" headers="Hospice or Nursing Facility  label">Sex</td>
 <td class="gt_row gt_center" headers="Hospice or Nursing Facility  estimate"><br>
 </td>
 <td class="gt_row gt_center" headers="Hospice or Nursing Facility  p.value"><br>
 </td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td class="gt_row gt_left" headers="Hospice or Nursing Facility  label">&nbsp;&nbsp;&nbsp;&nbsp;Female</td>
 <td class="gt_row gt_center" headers="Hospice or Nursing Facility  estimate">—</td>
 <td class="gt_row gt_center" headers="Hospice or Nursing Facility  p.value"><br>
 </td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td class="gt_row gt_left" headers="Hospice or Nursing Facility  label">&nbsp;&nbsp;&nbsp;&nbsp;Male</td>
 <td class="gt_row gt_center" headers="Hospice or Nursing Facility  estimate">0.97 (0.94 to 0.99)</td>
-<td class="gt_row gt_center" headers="Hospice or Nursing Facility  p.value">0.013</td>
+<td class="gt_row gt_center" headers="Hospice or Nursing Facility  p.value">0.016</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td class="gt_row gt_left" headers="Hospice or Nursing Facility  label">Hispanic Origin</td>
 <td class="gt_row gt_center" headers="Hospice or Nursing Facility  estimate"><br>
 </td>
 <td class="gt_row gt_center" headers="Hospice or Nursing Facility  p.value"><br>
 </td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td class="gt_row gt_left" headers="Hospice or Nursing Facility  label">&nbsp;&nbsp;&nbsp;&nbsp;Non-Hispanic</td>
 <td class="gt_row gt_center" headers="Hospice or Nursing Facility  estimate">—</td>
 <td class="gt_row gt_center" headers="Hospice or Nursing Facility  p.value"><br>
 </td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td class="gt_row gt_left" headers="Hospice or Nursing Facility  label">&nbsp;&nbsp;&nbsp;&nbsp;Hispanic</td>
 <td class="gt_row gt_center" headers="Hospice or Nursing Facility  estimate">0.52 (0.50 to 0.55)</td>
 <td class="gt_row gt_center" headers="Hospice or Nursing Facility  p.value">&lt;0.001</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td class="gt_row gt_left" headers="Hospice or Nursing Facility  label">Race</td>
 <td class="gt_row gt_center" headers="Hospice or Nursing Facility  estimate"><br>
 </td>
 <td class="gt_row gt_center" headers="Hospice or Nursing Facility  p.value"><br>
 </td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td class="gt_row gt_left" headers="Hospice or Nursing Facility  label">&nbsp;&nbsp;&nbsp;&nbsp;White</td>
 <td class="gt_row gt_center" headers="Hospice or Nursing Facility  estimate">—</td>
 <td class="gt_row gt_center" headers="Hospice or Nursing Facility  p.value"><br>
 </td>
-</tr>
-<tr class="odd">
-<td class="gt_row gt_left" headers="Hospice or Nursing Facility  label">&nbsp;&nbsp;&nbsp;&nbsp;Asian or Pacific Islander</td>
-<td class="gt_row gt_center" headers="Hospice or Nursing Facility  estimate">0.20 (0.15 to 0.25)</td>
-<td class="gt_row gt_center" headers="Hospice or Nursing Facility  p.value">&lt;0.001</td>
 </tr>
 <tr class="even">
 <td class="gt_row gt_left" headers="Hospice or Nursing Facility  label">&nbsp;&nbsp;&nbsp;&nbsp;Black</td>
@@ -848,12 +827,12 @@ converged</code></pre>
 </tr>
 <tr class="odd">
 <td class="gt_row gt_left" headers="Hospice or Nursing Facility  label">&nbsp;&nbsp;&nbsp;&nbsp;Medium Metro</td>
-<td class="gt_row gt_center" headers="Hospice or Nursing Facility  estimate">1.18 (1.15 to 1.22)</td>
+<td class="gt_row gt_center" headers="Hospice or Nursing Facility  estimate">1.19 (1.15 to 1.22)</td>
 <td class="gt_row gt_center" headers="Hospice or Nursing Facility  p.value">&lt;0.001</td>
 </tr>
 <tr class="even">
 <td class="gt_row gt_left" headers="Hospice or Nursing Facility  label">&nbsp;&nbsp;&nbsp;&nbsp;Rural</td>
-<td class="gt_row gt_center" headers="Hospice or Nursing Facility  estimate">0.89 (0.85 to 0.93)</td>
+<td class="gt_row gt_center" headers="Hospice or Nursing Facility  estimate">0.89 (0.85 to 0.94)</td>
 <td class="gt_row gt_center" headers="Hospice or Nursing Facility  p.value">&lt;0.001</td>
 </tr>
 <tr class="gt_group_heading_row odd">
@@ -867,86 +846,73 @@ converged</code></pre>
 </td>
 </tr>
 <tr class="odd">
-<td class="gt_row gt_left" headers="Medical Facility - Outpatient or ER  label">&nbsp;&nbsp;&nbsp;&nbsp;65+</td>
+<td class="gt_row gt_left" headers="Medical Facility - Outpatient or ER  label">&nbsp;&nbsp;&nbsp;&nbsp;20-34</td>
 <td class="gt_row gt_center" headers="Medical Facility - Outpatient or ER  estimate">—</td>
 <td class="gt_row gt_center" headers="Medical Facility - Outpatient or ER  p.value"><br>
 </td>
 </tr>
 <tr class="even">
-<td class="gt_row gt_left" headers="Medical Facility - Outpatient or ER  label">&nbsp;&nbsp;&nbsp;&nbsp;20-34</td>
-<td class="gt_row gt_center" headers="Medical Facility - Outpatient or ER  estimate">1.67 (0.94 to 3.00)</td>
-<td class="gt_row gt_center" headers="Medical Facility - Outpatient or ER  p.value">0.082</td>
+<td class="gt_row gt_left" headers="Medical Facility - Outpatient or ER  label">&nbsp;&nbsp;&nbsp;&nbsp;35-49</td>
+<td class="gt_row gt_center" headers="Medical Facility - Outpatient or ER  estimate">1.07 (1.01 to 1.14)</td>
+<td class="gt_row gt_center" headers="Medical Facility - Outpatient or ER  p.value">0.031</td>
 </tr>
 <tr class="odd">
-<td class="gt_row gt_left" headers="Medical Facility - Outpatient or ER  label">&nbsp;&nbsp;&nbsp;&nbsp;35-49</td>
-<td class="gt_row gt_center" headers="Medical Facility - Outpatient or ER  estimate">1.80 (1.01 to 3.22)</td>
-<td class="gt_row gt_center" headers="Medical Facility - Outpatient or ER  p.value">0.047</td>
+<td class="gt_row gt_left" headers="Medical Facility - Outpatient or ER  label">&nbsp;&nbsp;&nbsp;&nbsp;50+</td>
+<td class="gt_row gt_center" headers="Medical Facility - Outpatient or ER  estimate">1.22 (1.14 to 1.30)</td>
+<td class="gt_row gt_center" headers="Medical Facility - Outpatient or ER  p.value">&lt;0.001</td>
 </tr>
 <tr class="even">
-<td class="gt_row gt_left" headers="Medical Facility - Outpatient or ER  label">&nbsp;&nbsp;&nbsp;&nbsp;50-64</td>
-<td class="gt_row gt_center" headers="Medical Facility - Outpatient or ER  estimate">2.05 (1.15 to 3.67)</td>
-<td class="gt_row gt_center" headers="Medical Facility - Outpatient or ER  p.value">0.015</td>
-</tr>
-<tr class="odd">
 <td class="gt_row gt_left" headers="Medical Facility - Outpatient or ER  label">Sex</td>
 <td class="gt_row gt_center" headers="Medical Facility - Outpatient or ER  estimate"><br>
 </td>
 <td class="gt_row gt_center" headers="Medical Facility - Outpatient or ER  p.value"><br>
 </td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td class="gt_row gt_left" headers="Medical Facility - Outpatient or ER  label">&nbsp;&nbsp;&nbsp;&nbsp;Female</td>
 <td class="gt_row gt_center" headers="Medical Facility - Outpatient or ER  estimate">—</td>
 <td class="gt_row gt_center" headers="Medical Facility - Outpatient or ER  p.value"><br>
 </td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td class="gt_row gt_left" headers="Medical Facility - Outpatient or ER  label">&nbsp;&nbsp;&nbsp;&nbsp;Male</td>
 <td class="gt_row gt_center" headers="Medical Facility - Outpatient or ER  estimate">1.04 (1.00 to 1.09)</td>
-<td class="gt_row gt_center" headers="Medical Facility - Outpatient or ER  p.value">0.064</td>
+<td class="gt_row gt_center" headers="Medical Facility - Outpatient or ER  p.value">0.062</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td class="gt_row gt_left" headers="Medical Facility - Outpatient or ER  label">Hispanic Origin</td>
 <td class="gt_row gt_center" headers="Medical Facility - Outpatient or ER  estimate"><br>
 </td>
 <td class="gt_row gt_center" headers="Medical Facility - Outpatient or ER  p.value"><br>
 </td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td class="gt_row gt_left" headers="Medical Facility - Outpatient or ER  label">&nbsp;&nbsp;&nbsp;&nbsp;Non-Hispanic</td>
 <td class="gt_row gt_center" headers="Medical Facility - Outpatient or ER  estimate">—</td>
 <td class="gt_row gt_center" headers="Medical Facility - Outpatient or ER  p.value"><br>
 </td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td class="gt_row gt_left" headers="Medical Facility - Outpatient or ER  label">&nbsp;&nbsp;&nbsp;&nbsp;Hispanic</td>
-<td class="gt_row gt_center" headers="Medical Facility - Outpatient or ER  estimate">0.68 (0.63 to 0.74)</td>
+<td class="gt_row gt_center" headers="Medical Facility - Outpatient or ER  estimate">0.68 (0.63 to 0.73)</td>
 <td class="gt_row gt_center" headers="Medical Facility - Outpatient or ER  p.value">&lt;0.001</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td class="gt_row gt_left" headers="Medical Facility - Outpatient or ER  label">Race</td>
 <td class="gt_row gt_center" headers="Medical Facility - Outpatient or ER  estimate"><br>
 </td>
 <td class="gt_row gt_center" headers="Medical Facility - Outpatient or ER  p.value"><br>
 </td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td class="gt_row gt_left" headers="Medical Facility - Outpatient or ER  label">&nbsp;&nbsp;&nbsp;&nbsp;White</td>
 <td class="gt_row gt_center" headers="Medical Facility - Outpatient or ER  estimate">—</td>
 <td class="gt_row gt_center" headers="Medical Facility - Outpatient or ER  p.value"><br>
 </td>
 </tr>
-<tr class="odd">
-<td class="gt_row gt_left" headers="Medical Facility - Outpatient or ER  label">&nbsp;&nbsp;&nbsp;&nbsp;Asian or Pacific Islander</td>
-<td class="gt_row gt_center" headers="Medical Facility - Outpatient or ER  estimate">0.00 (<br>
-to<br>
-)</td>
-<td class="gt_row gt_center" headers="Medical Facility - Outpatient or ER  p.value"><br>
-</td>
-</tr>
 <tr class="even">
 <td class="gt_row gt_left" headers="Medical Facility - Outpatient or ER  label">&nbsp;&nbsp;&nbsp;&nbsp;Black</td>
-<td class="gt_row gt_center" headers="Medical Facility - Outpatient or ER  estimate">1.30 (1.24 to 1.37)</td>
+<td class="gt_row gt_center" headers="Medical Facility - Outpatient or ER  estimate">1.30 (1.24 to 1.36)</td>
 <td class="gt_row gt_center" headers="Medical Facility - Outpatient or ER  p.value">&lt;0.001</td>
 </tr>
 <tr class="odd">
@@ -969,8 +935,8 @@ to<br>
 </tr>
 <tr class="even">
 <td class="gt_row gt_left" headers="Medical Facility - Outpatient or ER  label">&nbsp;&nbsp;&nbsp;&nbsp;Rural</td>
-<td class="gt_row gt_center" headers="Medical Facility - Outpatient or ER  estimate">0.95 (0.88 to 1.03)</td>
-<td class="gt_row gt_center" headers="Medical Facility - Outpatient or ER  p.value">0.25</td>
+<td class="gt_row gt_center" headers="Medical Facility - Outpatient or ER  estimate">0.95 (0.88 to 1.04)</td>
+<td class="gt_row gt_center" headers="Medical Facility - Outpatient or ER  p.value">0.26</td>
 </tr>
 </tbody><tfoot>
 <tr class="gt_sourcenotes odd">
