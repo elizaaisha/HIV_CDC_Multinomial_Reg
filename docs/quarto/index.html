@@ -85,7 +85,8 @@ ul.task-list li input[type="checkbox"] {
    
   <ul>
   <li><a href="#preamble" id="toc-preamble" class="nav-link active" data-scroll-target="#preamble">Preamble:</a></li>
-  <li><a href="#multinomial-logistic-regression" id="toc-multinomial-logistic-regression" class="nav-link" data-scroll-target="#multinomial-logistic-regression">Multinomial Logistic Regression:</a></li>
+  <li><a href="#baseline-table" id="toc-baseline-table" class="nav-link" data-scroll-target="#baseline-table">Baseline table:</a></li>
+  <li><a href="#multinomial-logistic-regression" id="toc-multinomial-logistic-regression" class="nav-link" data-scroll-target="#multinomial-logistic-regression">Multinomial logistic regression:</a></li>
   </ul>
 <div class="quarto-alternate-formats"><h2>Other Formats</h2><ul><li><a href="index.docx"><i class="bi bi-file-word"></i>MS Word</a></li></ul></div></nav>
     </div>
@@ -128,60 +129,52 @@ ul.task-list li input[type="checkbox"] {
 <section id="preamble" class="level2">
 <h2 class="anchored" data-anchor-id="preamble">Preamble:</h2>
 <ul>
-<li><p><strong>Data Source</strong>: CDC WONDER Multiple Cause of Death database (1999–2023). This publicly available dataset captures detailed mortality information including underlying and contributing causes of death, patient demographics, and county-level characteristics.</p></li>
-<li><p><strong>Outcome of Interest:</strong> Place of Death, categorized into four mutually exclusive settings:</p>
+<li><p><strong>Data Source</strong>: CDC WONDER Multiple Cause of Death database (1999 to 2023), using publicly available death certificate records. This dataset includes individual-level demographic characteristics, cause of death codes, and place of death, enabling detailed examination of mortality trends and patterns.</p></li>
+<li><p><strong>Outcome of Interest:</strong> Place of death, categorized into four mutually exclusive settings:</p>
 <ol type="1">
-<li><p>Inpatient medical facility (reference category)</p></li>
-<li><p>Home (decedent’s residence)</p></li>
-<li><p>Hospice or nursing home</p></li>
-<li><p>Outpatient medical facility or emergency room</p></li>
-</ol></li>
+<li><p>Hospice or Nursing Facility (reference category)</p></li>
+<li><p>Decedent’s home</p></li>
+<li><p>Medical Facility - Inpatient</p></li>
+<li><p>Medical Facility - Outpatient or ER</p></li>
+</ol>
+<ul>
+<li>The following categories were excluded due to small counts or ambiguous classification: “Dead on Arrival,” “Status unknown,” “Other,” and “Place of death unknown.”</li>
+</ul></li>
 <li><p><strong>Statistical Analysis</strong>:</p>
 <ul>
-<li><p><strong>Descriptive Analysis:</strong> Summarized distribution of demographic variables and places of death across the study period (1999–2023).</p></li>
-<li><p><strong>Age-Adjusted Mortality Rates (AAMRs):</strong> Standardized to the 2000 U.S. standard population. Examined time trends using Joinpoint Regression to estimate Annual Percent Change (APC).</p></li>
+<li><p><strong>Descriptive Analysis:</strong> Summarized demographic characteristics across place of death using frequency distributions and compared using Pearson’s chi-square tests.</p></li>
 <li><p><strong>Multinomial Logistic Regression:</strong></p>
 <ul>
-<li><p><strong>Dependent Variable</strong>: Place of death (4 categories, with inpatient as the reference).</p></li>
-<li><p><strong>Independent Variables</strong>: Age group (20–34, 35–49, ≥50), sex, race (White, Black), Hispanic origin (Hispanic, non-Hispanic), and urbanization level (Large Metro, Medium Metro, etc.).</p></li>
-<li><p><strong>Model Assumptions</strong>: Checked for multicollinearity (variance inflation factor &lt;2) and independence of irrelevant alternatives (IIA) via Hausman-McFadden test.</p></li>
+<li><p><strong>Dependent Variable</strong>: Place of death (4 categories; reference = Hospice or Nursing Facility).</p></li>
+<li><p><strong>Independent Variables</strong>: Age group (20–34, 35–49, 50+), sex (Female = reference), race (White = reference), Hispanic origin (Non-Hispanic = reference), and urbanization level (Large Metro = reference).</p></li>
+<li><p><strong>Model Reporting:</strong> Relative odds (exponentiated coefficients) were reported with 95% confidence intervals. Statistical significance was assessed at a threshold of P&lt;0.05.</p></li>
 </ul></li>
-<li><p><strong>Reporting:</strong> Results expressed as odds ratios (ORs) with 95% confidence intervals (CIs). Statistical significance set at p&lt;0.05.</p></li>
+<li><p><strong>Reporting:</strong> Results expressed as odds ratios (ORs) with 95% confidence intervals (CIs). Statistical significance set at P&lt;0.05.</p></li>
 </ul></li>
-<li><p><strong>Software:</strong> All analyses were conducted in R (Version 4.4.3; R Foundation for Statistical Computing, Vienna, Austria). Joinpoint Regression was performed using the NCI Joinpoint Regression Program (Version 5.2.0).</p></li>
+<li><p><strong>Software:</strong> All statistical analyses were performed using the R Statistical Language (Version 4.5.0; R Foundation for Statistical Computing, Vienna, Austria). Joinpoint Regression was performed using the NCI Joinpoint Regression Program (Version 5.4.0).</p></li>
 </ul>
 </section>
-<section id="multinomial-logistic-regression" class="level2">
-<h2 class="anchored" data-anchor-id="multinomial-logistic-regression">Multinomial Logistic Regression:</h2>
+<section id="baseline-table" class="level2">
+<h2 class="anchored" data-anchor-id="baseline-table">Baseline table:</h2>
 <div class="cell">
-<div class="cell-output cell-output-stdout">
-<pre><code># weights:  36 (24 variable)
-initial  value 300179.863191 
-iter  10 value 269124.470155
-iter  20 value 264933.675740
-iter  30 value 231879.823470
-iter  40 value 226741.036269
-final  value 226741.016313 
-converged</code></pre>
-</div>
 <div class="cell-output-display">
-<div id="cwitjfpnvq" style="padding-left:0px;padding-right:0px;padding-top:10px;padding-bottom:10px;overflow-x:auto;overflow-y:auto;width:auto;height:auto;">
-<style>#cwitjfpnvq table {
+<div id="xpadxxdawg" style="padding-left:0px;padding-right:0px;padding-top:10px;padding-bottom:10px;overflow-x:auto;overflow-y:auto;width:auto;height:auto;">
+<style>#xpadxxdawg table {
   font-family: system-ui, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji';
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
 
-#cwitjfpnvq thead, #cwitjfpnvq tbody, #cwitjfpnvq tfoot, #cwitjfpnvq tr, #cwitjfpnvq td, #cwitjfpnvq th {
+#xpadxxdawg thead, #xpadxxdawg tbody, #xpadxxdawg tfoot, #xpadxxdawg tr, #xpadxxdawg td, #xpadxxdawg th {
   border-style: none;
 }
 
-#cwitjfpnvq p {
+#xpadxxdawg p {
   margin: 0;
   padding: 0;
 }
 
-#cwitjfpnvq .gt_table {
+#xpadxxdawg .gt_table {
   display: table;
   border-collapse: collapse;
   line-height: normal;
@@ -207,12 +200,12 @@ converged</code></pre>
   border-left-color: #D3D3D3;
 }
 
-#cwitjfpnvq .gt_caption {
+#xpadxxdawg .gt_caption {
   padding-top: 4px;
   padding-bottom: 4px;
 }
 
-#cwitjfpnvq .gt_title {
+#xpadxxdawg .gt_title {
   color: #333333;
   font-size: 125%;
   font-weight: initial;
@@ -224,7 +217,7 @@ converged</code></pre>
   border-bottom-width: 0;
 }
 
-#cwitjfpnvq .gt_subtitle {
+#xpadxxdawg .gt_subtitle {
   color: #333333;
   font-size: 85%;
   font-weight: initial;
@@ -236,7 +229,7 @@ converged</code></pre>
   border-top-width: 0;
 }
 
-#cwitjfpnvq .gt_heading {
+#xpadxxdawg .gt_heading {
   background-color: #FFFFFF;
   text-align: center;
   border-bottom-color: #FFFFFF;
@@ -248,13 +241,13 @@ converged</code></pre>
   border-right-color: #D3D3D3;
 }
 
-#cwitjfpnvq .gt_bottom_border {
+#xpadxxdawg .gt_bottom_border {
   border-bottom-style: solid;
   border-bottom-width: 2px;
   border-bottom-color: #D3D3D3;
 }
 
-#cwitjfpnvq .gt_col_headings {
+#xpadxxdawg .gt_col_headings {
   border-top-style: solid;
   border-top-width: 2px;
   border-top-color: #D3D3D3;
@@ -269,7 +262,7 @@ converged</code></pre>
   border-right-color: #D3D3D3;
 }
 
-#cwitjfpnvq .gt_col_heading {
+#xpadxxdawg .gt_col_heading {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -289,7 +282,7 @@ converged</code></pre>
   overflow-x: hidden;
 }
 
-#cwitjfpnvq .gt_column_spanner_outer {
+#xpadxxdawg .gt_column_spanner_outer {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -301,15 +294,15 @@ converged</code></pre>
   padding-right: 4px;
 }
 
-#cwitjfpnvq .gt_column_spanner_outer:first-child {
+#xpadxxdawg .gt_column_spanner_outer:first-child {
   padding-left: 0;
 }
 
-#cwitjfpnvq .gt_column_spanner_outer:last-child {
+#xpadxxdawg .gt_column_spanner_outer:last-child {
   padding-right: 0;
 }
 
-#cwitjfpnvq .gt_column_spanner {
+#xpadxxdawg .gt_column_spanner {
   border-bottom-style: solid;
   border-bottom-width: 2px;
   border-bottom-color: #D3D3D3;
@@ -321,11 +314,11 @@ converged</code></pre>
   width: 100%;
 }
 
-#cwitjfpnvq .gt_spanner_row {
+#xpadxxdawg .gt_spanner_row {
   border-bottom-style: hidden;
 }
 
-#cwitjfpnvq .gt_group_heading {
+#xpadxxdawg .gt_group_heading {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -351,7 +344,7 @@ converged</code></pre>
   text-align: left;
 }
 
-#cwitjfpnvq .gt_empty_group_heading {
+#xpadxxdawg .gt_empty_group_heading {
   padding: 0.5px;
   color: #333333;
   background-color: #FFFFFF;
@@ -366,15 +359,15 @@ converged</code></pre>
   vertical-align: middle;
 }
 
-#cwitjfpnvq .gt_from_md > :first-child {
+#xpadxxdawg .gt_from_md > :first-child {
   margin-top: 0;
 }
 
-#cwitjfpnvq .gt_from_md > :last-child {
+#xpadxxdawg .gt_from_md > :last-child {
   margin-bottom: 0;
 }
 
-#cwitjfpnvq .gt_row {
+#xpadxxdawg .gt_row {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -393,7 +386,7 @@ converged</code></pre>
   overflow-x: hidden;
 }
 
-#cwitjfpnvq .gt_stub {
+#xpadxxdawg .gt_stub {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -406,7 +399,7 @@ converged</code></pre>
   padding-right: 5px;
 }
 
-#cwitjfpnvq .gt_stub_row_group {
+#xpadxxdawg .gt_stub_row_group {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -420,15 +413,15 @@ converged</code></pre>
   vertical-align: top;
 }
 
-#cwitjfpnvq .gt_row_group_first td {
+#xpadxxdawg .gt_row_group_first td {
   border-top-width: 2px;
 }
 
-#cwitjfpnvq .gt_row_group_first th {
+#xpadxxdawg .gt_row_group_first th {
   border-top-width: 2px;
 }
 
-#cwitjfpnvq .gt_summary_row {
+#xpadxxdawg .gt_summary_row {
   color: #333333;
   background-color: #FFFFFF;
   text-transform: inherit;
@@ -438,16 +431,16 @@ converged</code></pre>
   padding-right: 5px;
 }
 
-#cwitjfpnvq .gt_first_summary_row {
+#xpadxxdawg .gt_first_summary_row {
   border-top-style: solid;
   border-top-color: #D3D3D3;
 }
 
-#cwitjfpnvq .gt_first_summary_row.thick {
+#xpadxxdawg .gt_first_summary_row.thick {
   border-top-width: 2px;
 }
 
-#cwitjfpnvq .gt_last_summary_row {
+#xpadxxdawg .gt_last_summary_row {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -457,7 +450,7 @@ converged</code></pre>
   border-bottom-color: #D3D3D3;
 }
 
-#cwitjfpnvq .gt_grand_summary_row {
+#xpadxxdawg .gt_grand_summary_row {
   color: #333333;
   background-color: #FFFFFF;
   text-transform: inherit;
@@ -467,7 +460,7 @@ converged</code></pre>
   padding-right: 5px;
 }
 
-#cwitjfpnvq .gt_first_grand_summary_row {
+#xpadxxdawg .gt_first_grand_summary_row {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -477,7 +470,7 @@ converged</code></pre>
   border-top-color: #D3D3D3;
 }
 
-#cwitjfpnvq .gt_last_grand_summary_row_top {
+#xpadxxdawg .gt_last_grand_summary_row_top {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -487,11 +480,11 @@ converged</code></pre>
   border-bottom-color: #D3D3D3;
 }
 
-#cwitjfpnvq .gt_striped {
+#xpadxxdawg .gt_striped {
   background-color: rgba(128, 128, 128, 0.05);
 }
 
-#cwitjfpnvq .gt_table_body {
+#xpadxxdawg .gt_table_body {
   border-top-style: solid;
   border-top-width: 2px;
   border-top-color: #D3D3D3;
@@ -500,7 +493,7 @@ converged</code></pre>
   border-bottom-color: #D3D3D3;
 }
 
-#cwitjfpnvq .gt_footnotes {
+#xpadxxdawg .gt_footnotes {
   color: #333333;
   background-color: #FFFFFF;
   border-bottom-style: none;
@@ -514,7 +507,7 @@ converged</code></pre>
   border-right-color: #D3D3D3;
 }
 
-#cwitjfpnvq .gt_footnote {
+#xpadxxdawg .gt_footnote {
   margin: 0px;
   font-size: 90%;
   padding-top: 4px;
@@ -523,7 +516,7 @@ converged</code></pre>
   padding-right: 5px;
 }
 
-#cwitjfpnvq .gt_sourcenotes {
+#xpadxxdawg .gt_sourcenotes {
   color: #333333;
   background-color: #FFFFFF;
   border-bottom-style: none;
@@ -537,7 +530,7 @@ converged</code></pre>
   border-right-color: #D3D3D3;
 }
 
-#cwitjfpnvq .gt_sourcenote {
+#xpadxxdawg .gt_sourcenote {
   font-size: 90%;
   padding-top: 4px;
   padding-bottom: 4px;
@@ -545,72 +538,872 @@ converged</code></pre>
   padding-right: 5px;
 }
 
-#cwitjfpnvq .gt_left {
+#xpadxxdawg .gt_left {
   text-align: left;
 }
 
-#cwitjfpnvq .gt_center {
+#xpadxxdawg .gt_center {
   text-align: center;
 }
 
-#cwitjfpnvq .gt_right {
+#xpadxxdawg .gt_right {
   text-align: right;
   font-variant-numeric: tabular-nums;
 }
 
-#cwitjfpnvq .gt_font_normal {
+#xpadxxdawg .gt_font_normal {
   font-weight: normal;
 }
 
-#cwitjfpnvq .gt_font_bold {
+#xpadxxdawg .gt_font_bold {
   font-weight: bold;
 }
 
-#cwitjfpnvq .gt_font_italic {
+#xpadxxdawg .gt_font_italic {
   font-style: italic;
 }
 
-#cwitjfpnvq .gt_super {
+#xpadxxdawg .gt_super {
   font-size: 65%;
 }
 
-#cwitjfpnvq .gt_footnote_marks {
+#xpadxxdawg .gt_footnote_marks {
   font-size: 75%;
   vertical-align: 0.4em;
   position: initial;
 }
 
-#cwitjfpnvq .gt_asterisk {
+#xpadxxdawg .gt_asterisk {
   font-size: 100%;
   vertical-align: 0;
 }
 
-#cwitjfpnvq .gt_indent_1 {
+#xpadxxdawg .gt_indent_1 {
   text-indent: 5px;
 }
 
-#cwitjfpnvq .gt_indent_2 {
+#xpadxxdawg .gt_indent_2 {
   text-indent: 10px;
 }
 
-#cwitjfpnvq .gt_indent_3 {
+#xpadxxdawg .gt_indent_3 {
   text-indent: 15px;
 }
 
-#cwitjfpnvq .gt_indent_4 {
+#xpadxxdawg .gt_indent_4 {
   text-indent: 20px;
 }
 
-#cwitjfpnvq .gt_indent_5 {
+#xpadxxdawg .gt_indent_5 {
   text-indent: 25px;
 }
 
-#cwitjfpnvq .katex-display {
+#xpadxxdawg .katex-display {
   display: inline-flex !important;
   margin-bottom: 0.75em !important;
 }
 
-#cwitjfpnvq div.Reactable > div.rt-table > div.rt-thead > div.rt-tr.rt-tr-group-header > div.rt-th-group:after {
+#xpadxxdawg div.Reactable > div.rt-table > div.rt-thead > div.rt-tr.rt-tr-group-header > div.rt-th-group:after {
+  height: 0px !important;
+}
+</style>
+
+<table class="gt_table caption-top table table-sm table-striped small" data-quarto-postprocess="true" data-quarto-disable-processing="false" data-quarto-bootstrap="false">
+<colgroup>
+<col style="width: 12%">
+<col style="width: 12%">
+<col style="width: 12%">
+<col style="width: 12%">
+<col style="width: 12%">
+<col style="width: 12%">
+<col style="width: 12%">
+<col style="width: 12%">
+</colgroup>
+<thead>
+<tr class="gt_col_headings header">
+<th id="label" class="gt_col_heading gt_columns_bottom_border gt_left" data-quarto-table-cell-role="th" scope="col"><strong>Characteristic</strong></th>
+<th id="stat_0" class="gt_col_heading gt_columns_bottom_border gt_center" data-quarto-table-cell-role="th" scope="col"><strong>Overall</strong><br>
+N = 963</th>
+<th id="stat_1" class="gt_col_heading gt_columns_bottom_border gt_center" data-quarto-table-cell-role="th" scope="col"><strong>Decedent’s home</strong><br>
+N = 227 (24%)</th>
+<th id="stat_2" class="gt_col_heading gt_columns_bottom_border gt_center" data-quarto-table-cell-role="th" scope="col"><strong>Hospice facility</strong><br>
+N = 151 (16%)</th>
+<th id="stat_3" class="gt_col_heading gt_columns_bottom_border gt_center" data-quarto-table-cell-role="th" scope="col"><strong>Medical Facility - Inpatient</strong><br>
+N = 291 (30%)</th>
+<th id="stat_4" class="gt_col_heading gt_columns_bottom_border gt_center" data-quarto-table-cell-role="th" scope="col"><strong>Medical Facility - Outpatient or ER</strong><br>
+N = 137 (14%)</th>
+<th id="stat_5" class="gt_col_heading gt_columns_bottom_border gt_center" data-quarto-table-cell-role="th" scope="col"><strong>Nursing home/long term care</strong><br>
+N = 157 (16%)</th>
+<th id="p.value" class="gt_col_heading gt_columns_bottom_border gt_center" data-quarto-table-cell-role="th" scope="col"><strong>p-value</strong><span class="gt_footnote_marks" style="white-space:nowrap;font-style:italic;font-weight:normal;line-height:0;"><sup>1</sup></span></th>
+</tr>
+</thead>
+<tbody class="gt_table_body">
+<tr class="odd">
+<td class="gt_row gt_left" headers="label">Age (years), n (%)</td>
+<td class="gt_row gt_center" headers="stat_0"><br>
+</td>
+<td class="gt_row gt_center" headers="stat_1"><br>
+</td>
+<td class="gt_row gt_center" headers="stat_2"><br>
+</td>
+<td class="gt_row gt_center" headers="stat_3"><br>
+</td>
+<td class="gt_row gt_center" headers="stat_4"><br>
+</td>
+<td class="gt_row gt_center" headers="stat_5"><br>
+</td>
+<td class="gt_row gt_center" headers="p.value"><br>
+</td>
+</tr>
+<tr class="even">
+<td class="gt_row gt_left" headers="label">&nbsp;&nbsp;&nbsp;&nbsp;15-19 years</td>
+<td class="gt_row gt_center" headers="stat_0">9 (0.9)</td>
+<td class="gt_row gt_center" headers="stat_1">2 (0.9)</td>
+<td class="gt_row gt_center" headers="stat_2">0 (0)</td>
+<td class="gt_row gt_center" headers="stat_3">6 (2.1)</td>
+<td class="gt_row gt_center" headers="stat_4">1 (0.7)</td>
+<td class="gt_row gt_center" headers="stat_5">0 (0)</td>
+<td class="gt_row gt_center" headers="p.value"><br>
+</td>
+</tr>
+<tr class="odd">
+<td class="gt_row gt_left" headers="label">&nbsp;&nbsp;&nbsp;&nbsp;20-24 years</td>
+<td class="gt_row gt_center" headers="stat_0">43 (4.5)</td>
+<td class="gt_row gt_center" headers="stat_1">12 (5.3)</td>
+<td class="gt_row gt_center" headers="stat_2">5 (3.3)</td>
+<td class="gt_row gt_center" headers="stat_3">18 (6.2)</td>
+<td class="gt_row gt_center" headers="stat_4">4 (2.9)</td>
+<td class="gt_row gt_center" headers="stat_5">4 (2.5)</td>
+<td class="gt_row gt_center" headers="p.value"><br>
+</td>
+</tr>
+<tr class="even">
+<td class="gt_row gt_left" headers="label">&nbsp;&nbsp;&nbsp;&nbsp;25-29 years</td>
+<td class="gt_row gt_center" headers="stat_0">75 (7.8)</td>
+<td class="gt_row gt_center" headers="stat_1">16 (7.0)</td>
+<td class="gt_row gt_center" headers="stat_2">10 (6.6)</td>
+<td class="gt_row gt_center" headers="stat_3">27 (9.3)</td>
+<td class="gt_row gt_center" headers="stat_4">11 (8.0)</td>
+<td class="gt_row gt_center" headers="stat_5">11 (7.0)</td>
+<td class="gt_row gt_center" headers="p.value"><br>
+</td>
+</tr>
+<tr class="odd">
+<td class="gt_row gt_left" headers="label">&nbsp;&nbsp;&nbsp;&nbsp;30-34 years</td>
+<td class="gt_row gt_center" headers="stat_0">96 (10.0)</td>
+<td class="gt_row gt_center" headers="stat_1">23 (10)</td>
+<td class="gt_row gt_center" headers="stat_2">13 (8.6)</td>
+<td class="gt_row gt_center" headers="stat_3">30 (10)</td>
+<td class="gt_row gt_center" headers="stat_4">14 (10)</td>
+<td class="gt_row gt_center" headers="stat_5">16 (10)</td>
+<td class="gt_row gt_center" headers="p.value"><br>
+</td>
+</tr>
+<tr class="even">
+<td class="gt_row gt_left" headers="label">&nbsp;&nbsp;&nbsp;&nbsp;35-39 years</td>
+<td class="gt_row gt_center" headers="stat_0">109 (11)</td>
+<td class="gt_row gt_center" headers="stat_1">23 (10)</td>
+<td class="gt_row gt_center" headers="stat_2">17 (11)</td>
+<td class="gt_row gt_center" headers="stat_3">35 (12)</td>
+<td class="gt_row gt_center" headers="stat_4">17 (12)</td>
+<td class="gt_row gt_center" headers="stat_5">17 (11)</td>
+<td class="gt_row gt_center" headers="p.value"><br>
+</td>
+</tr>
+<tr class="odd">
+<td class="gt_row gt_left" headers="label">&nbsp;&nbsp;&nbsp;&nbsp;40-44 years</td>
+<td class="gt_row gt_center" headers="stat_0">119 (12)</td>
+<td class="gt_row gt_center" headers="stat_1">28 (12)</td>
+<td class="gt_row gt_center" headers="stat_2">18 (12)</td>
+<td class="gt_row gt_center" headers="stat_3">37 (13)</td>
+<td class="gt_row gt_center" headers="stat_4">16 (12)</td>
+<td class="gt_row gt_center" headers="stat_5">20 (13)</td>
+<td class="gt_row gt_center" headers="p.value"><br>
+</td>
+</tr>
+<tr class="even">
+<td class="gt_row gt_left" headers="label">&nbsp;&nbsp;&nbsp;&nbsp;45-49 years</td>
+<td class="gt_row gt_center" headers="stat_0">120 (12)</td>
+<td class="gt_row gt_center" headers="stat_1">28 (12)</td>
+<td class="gt_row gt_center" headers="stat_2">21 (14)</td>
+<td class="gt_row gt_center" headers="stat_3">35 (12)</td>
+<td class="gt_row gt_center" headers="stat_4">17 (12)</td>
+<td class="gt_row gt_center" headers="stat_5">19 (12)</td>
+<td class="gt_row gt_center" headers="p.value"><br>
+</td>
+</tr>
+<tr class="odd">
+<td class="gt_row gt_left" headers="label">&nbsp;&nbsp;&nbsp;&nbsp;50-54 years</td>
+<td class="gt_row gt_center" headers="stat_0">132 (14)</td>
+<td class="gt_row gt_center" headers="stat_1">32 (14)</td>
+<td class="gt_row gt_center" headers="stat_2">23 (15)</td>
+<td class="gt_row gt_center" headers="stat_3">36 (12)</td>
+<td class="gt_row gt_center" headers="stat_4">19 (14)</td>
+<td class="gt_row gt_center" headers="stat_5">22 (14)</td>
+<td class="gt_row gt_center" headers="p.value"><br>
+</td>
+</tr>
+<tr class="even">
+<td class="gt_row gt_left" headers="label">&nbsp;&nbsp;&nbsp;&nbsp;55-59 years</td>
+<td class="gt_row gt_center" headers="stat_0">130 (13)</td>
+<td class="gt_row gt_center" headers="stat_1">32 (14)</td>
+<td class="gt_row gt_center" headers="stat_2">22 (15)</td>
+<td class="gt_row gt_center" headers="stat_3">33 (11)</td>
+<td class="gt_row gt_center" headers="stat_4">20 (15)</td>
+<td class="gt_row gt_center" headers="stat_5">23 (15)</td>
+<td class="gt_row gt_center" headers="p.value"><br>
+</td>
+</tr>
+<tr class="odd">
+<td class="gt_row gt_left" headers="label">&nbsp;&nbsp;&nbsp;&nbsp;60-64 years</td>
+<td class="gt_row gt_center" headers="stat_0">130 (13)</td>
+<td class="gt_row gt_center" headers="stat_1">31 (14)</td>
+<td class="gt_row gt_center" headers="stat_2">22 (15)</td>
+<td class="gt_row gt_center" headers="stat_3">34 (12)</td>
+<td class="gt_row gt_center" headers="stat_4">18 (13)</td>
+<td class="gt_row gt_center" headers="stat_5">25 (16)</td>
+<td class="gt_row gt_center" headers="p.value"><br>
+</td>
+</tr>
+<tr class="even">
+<td class="gt_row gt_left" headers="label">Sex, n (%)</td>
+<td class="gt_row gt_center" headers="stat_0"><br>
+</td>
+<td class="gt_row gt_center" headers="stat_1"><br>
+</td>
+<td class="gt_row gt_center" headers="stat_2"><br>
+</td>
+<td class="gt_row gt_center" headers="stat_3"><br>
+</td>
+<td class="gt_row gt_center" headers="stat_4"><br>
+</td>
+<td class="gt_row gt_center" headers="stat_5"><br>
+</td>
+<td class="gt_row gt_center" headers="p.value">0.69</td>
+</tr>
+<tr class="odd">
+<td class="gt_row gt_left" headers="label">&nbsp;&nbsp;&nbsp;&nbsp;Female</td>
+<td class="gt_row gt_center" headers="stat_0">405 (42)</td>
+<td class="gt_row gt_center" headers="stat_1">95 (42)</td>
+<td class="gt_row gt_center" headers="stat_2">59 (39)</td>
+<td class="gt_row gt_center" headers="stat_3">131 (45)</td>
+<td class="gt_row gt_center" headers="stat_4">53 (39)</td>
+<td class="gt_row gt_center" headers="stat_5">67 (43)</td>
+<td class="gt_row gt_center" headers="p.value"><br>
+</td>
+</tr>
+<tr class="even">
+<td class="gt_row gt_left" headers="label">&nbsp;&nbsp;&nbsp;&nbsp;Male</td>
+<td class="gt_row gt_center" headers="stat_0">558 (58)</td>
+<td class="gt_row gt_center" headers="stat_1">132 (58)</td>
+<td class="gt_row gt_center" headers="stat_2">92 (61)</td>
+<td class="gt_row gt_center" headers="stat_3">160 (55)</td>
+<td class="gt_row gt_center" headers="stat_4">84 (61)</td>
+<td class="gt_row gt_center" headers="stat_5">90 (57)</td>
+<td class="gt_row gt_center" headers="p.value"><br>
+</td>
+</tr>
+<tr class="odd">
+<td class="gt_row gt_left" headers="label">Race, n (%)</td>
+<td class="gt_row gt_center" headers="stat_0"><br>
+</td>
+<td class="gt_row gt_center" headers="stat_1"><br>
+</td>
+<td class="gt_row gt_center" headers="stat_2"><br>
+</td>
+<td class="gt_row gt_center" headers="stat_3"><br>
+</td>
+<td class="gt_row gt_center" headers="stat_4"><br>
+</td>
+<td class="gt_row gt_center" headers="stat_5"><br>
+</td>
+<td class="gt_row gt_center" headers="p.value">0.41</td>
+</tr>
+<tr class="even">
+<td class="gt_row gt_left" headers="label">&nbsp;&nbsp;&nbsp;&nbsp;Black or African American</td>
+<td class="gt_row gt_center" headers="stat_0">426 (44)</td>
+<td class="gt_row gt_center" headers="stat_1">94 (41)</td>
+<td class="gt_row gt_center" headers="stat_2">69 (46)</td>
+<td class="gt_row gt_center" headers="stat_3">123 (42)</td>
+<td class="gt_row gt_center" headers="stat_4">70 (51)</td>
+<td class="gt_row gt_center" headers="stat_5">70 (45)</td>
+<td class="gt_row gt_center" headers="p.value"><br>
+</td>
+</tr>
+<tr class="odd">
+<td class="gt_row gt_left" headers="label">&nbsp;&nbsp;&nbsp;&nbsp;White</td>
+<td class="gt_row gt_center" headers="stat_0">537 (56)</td>
+<td class="gt_row gt_center" headers="stat_1">133 (59)</td>
+<td class="gt_row gt_center" headers="stat_2">82 (54)</td>
+<td class="gt_row gt_center" headers="stat_3">168 (58)</td>
+<td class="gt_row gt_center" headers="stat_4">67 (49)</td>
+<td class="gt_row gt_center" headers="stat_5">87 (55)</td>
+<td class="gt_row gt_center" headers="p.value"><br>
+</td>
+</tr>
+<tr class="even">
+<td class="gt_row gt_left" headers="label">Hispanic origin, n (%)</td>
+<td class="gt_row gt_center" headers="stat_0"><br>
+</td>
+<td class="gt_row gt_center" headers="stat_1"><br>
+</td>
+<td class="gt_row gt_center" headers="stat_2"><br>
+</td>
+<td class="gt_row gt_center" headers="stat_3"><br>
+</td>
+<td class="gt_row gt_center" headers="stat_4"><br>
+</td>
+<td class="gt_row gt_center" headers="stat_5"><br>
+</td>
+<td class="gt_row gt_center" headers="p.value">0.002</td>
+</tr>
+<tr class="odd">
+<td class="gt_row gt_left" headers="label">&nbsp;&nbsp;&nbsp;&nbsp;Hispanic or Latino</td>
+<td class="gt_row gt_center" headers="stat_0">238 (25)</td>
+<td class="gt_row gt_center" headers="stat_1">58 (26)</td>
+<td class="gt_row gt_center" headers="stat_2">27 (18)</td>
+<td class="gt_row gt_center" headers="stat_3">94 (32)</td>
+<td class="gt_row gt_center" headers="stat_4">25 (18)</td>
+<td class="gt_row gt_center" headers="stat_5">34 (22)</td>
+<td class="gt_row gt_center" headers="p.value"><br>
+</td>
+</tr>
+<tr class="even">
+<td class="gt_row gt_left" headers="label">&nbsp;&nbsp;&nbsp;&nbsp;Not Hispanic or Latino</td>
+<td class="gt_row gt_center" headers="stat_0">725 (75)</td>
+<td class="gt_row gt_center" headers="stat_1">169 (74)</td>
+<td class="gt_row gt_center" headers="stat_2">124 (82)</td>
+<td class="gt_row gt_center" headers="stat_3">197 (68)</td>
+<td class="gt_row gt_center" headers="stat_4">112 (82)</td>
+<td class="gt_row gt_center" headers="stat_5">123 (78)</td>
+<td class="gt_row gt_center" headers="p.value"><br>
+</td>
+</tr>
+<tr class="odd">
+<td class="gt_row gt_left" headers="label">Urbanization, n (%)</td>
+<td class="gt_row gt_center" headers="stat_0"><br>
+</td>
+<td class="gt_row gt_center" headers="stat_1"><br>
+</td>
+<td class="gt_row gt_center" headers="stat_2"><br>
+</td>
+<td class="gt_row gt_center" headers="stat_3"><br>
+</td>
+<td class="gt_row gt_center" headers="stat_4"><br>
+</td>
+<td class="gt_row gt_center" headers="stat_5"><br>
+</td>
+<td class="gt_row gt_center" headers="p.value">0.24</td>
+</tr>
+<tr class="even">
+<td class="gt_row gt_left" headers="label">&nbsp;&nbsp;&nbsp;&nbsp;Large Metro</td>
+<td class="gt_row gt_center" headers="stat_0">423 (44)</td>
+<td class="gt_row gt_center" headers="stat_1">93 (41)</td>
+<td class="gt_row gt_center" headers="stat_2">75 (50)</td>
+<td class="gt_row gt_center" headers="stat_3">119 (41)</td>
+<td class="gt_row gt_center" headers="stat_4">68 (50)</td>
+<td class="gt_row gt_center" headers="stat_5">68 (43)</td>
+<td class="gt_row gt_center" headers="p.value"><br>
+</td>
+</tr>
+<tr class="odd">
+<td class="gt_row gt_left" headers="label">&nbsp;&nbsp;&nbsp;&nbsp;Medium Metro</td>
+<td class="gt_row gt_center" headers="stat_0">333 (35)</td>
+<td class="gt_row gt_center" headers="stat_1">80 (35)</td>
+<td class="gt_row gt_center" headers="stat_2">55 (36)</td>
+<td class="gt_row gt_center" headers="stat_3">100 (34)</td>
+<td class="gt_row gt_center" headers="stat_4">44 (32)</td>
+<td class="gt_row gt_center" headers="stat_5">54 (34)</td>
+<td class="gt_row gt_center" headers="p.value"><br>
+</td>
+</tr>
+<tr class="even">
+<td class="gt_row gt_left" headers="label">&nbsp;&nbsp;&nbsp;&nbsp;Rural</td>
+<td class="gt_row gt_center" headers="stat_0">207 (21)</td>
+<td class="gt_row gt_center" headers="stat_1">54 (24)</td>
+<td class="gt_row gt_center" headers="stat_2">21 (14)</td>
+<td class="gt_row gt_center" headers="stat_3">72 (25)</td>
+<td class="gt_row gt_center" headers="stat_4">25 (18)</td>
+<td class="gt_row gt_center" headers="stat_5">35 (22)</td>
+<td class="gt_row gt_center" headers="p.value"><br>
+</td>
+</tr>
+</tbody><tfoot>
+<tr class="gt_footnotes odd">
+<td colspan="8" class="gt_footnote"><span class="gt_footnote_marks" style="white-space:nowrap;font-style:italic;font-weight:normal;line-height:0;"><sup>1</sup></span> NA; Pearson’s Chi-squared test</td>
+</tr>
+</tfoot>
+
+</table>
+
+</div>
+</div>
+</div>
+</section>
+<section id="multinomial-logistic-regression" class="level2">
+<h2 class="anchored" data-anchor-id="multinomial-logistic-regression">Multinomial logistic regression:</h2>
+<div class="cell">
+<div class="cell-output cell-output-stdout">
+<pre><code># weights:  80 (60 variable)
+initial  value 1549.888710 
+iter  10 value 1487.226172
+iter  20 value 1479.253397
+iter  30 value 1477.956763
+iter  40 value 1477.592508
+iter  50 value 1477.143219
+iter  60 value 1476.849739
+iter  70 value 1476.721790
+iter  80 value 1476.717895
+final  value 1476.717796 
+converged</code></pre>
+</div>
+<div class="cell-output-display">
+<div id="bggixzlzwa" style="padding-left:0px;padding-right:0px;padding-top:10px;padding-bottom:10px;overflow-x:auto;overflow-y:auto;width:auto;height:auto;">
+<style>#bggixzlzwa table {
+  font-family: system-ui, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji';
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+#bggixzlzwa thead, #bggixzlzwa tbody, #bggixzlzwa tfoot, #bggixzlzwa tr, #bggixzlzwa td, #bggixzlzwa th {
+  border-style: none;
+}
+
+#bggixzlzwa p {
+  margin: 0;
+  padding: 0;
+}
+
+#bggixzlzwa .gt_table {
+  display: table;
+  border-collapse: collapse;
+  line-height: normal;
+  margin-left: auto;
+  margin-right: auto;
+  color: #333333;
+  font-size: 16px;
+  font-weight: normal;
+  font-style: normal;
+  background-color: #FFFFFF;
+  width: auto;
+  border-top-style: solid;
+  border-top-width: 2px;
+  border-top-color: #A8A8A8;
+  border-right-style: none;
+  border-right-width: 2px;
+  border-right-color: #D3D3D3;
+  border-bottom-style: solid;
+  border-bottom-width: 2px;
+  border-bottom-color: #A8A8A8;
+  border-left-style: none;
+  border-left-width: 2px;
+  border-left-color: #D3D3D3;
+}
+
+#bggixzlzwa .gt_caption {
+  padding-top: 4px;
+  padding-bottom: 4px;
+}
+
+#bggixzlzwa .gt_title {
+  color: #333333;
+  font-size: 125%;
+  font-weight: initial;
+  padding-top: 4px;
+  padding-bottom: 4px;
+  padding-left: 5px;
+  padding-right: 5px;
+  border-bottom-color: #FFFFFF;
+  border-bottom-width: 0;
+}
+
+#bggixzlzwa .gt_subtitle {
+  color: #333333;
+  font-size: 85%;
+  font-weight: initial;
+  padding-top: 3px;
+  padding-bottom: 5px;
+  padding-left: 5px;
+  padding-right: 5px;
+  border-top-color: #FFFFFF;
+  border-top-width: 0;
+}
+
+#bggixzlzwa .gt_heading {
+  background-color: #FFFFFF;
+  text-align: center;
+  border-bottom-color: #FFFFFF;
+  border-left-style: none;
+  border-left-width: 1px;
+  border-left-color: #D3D3D3;
+  border-right-style: none;
+  border-right-width: 1px;
+  border-right-color: #D3D3D3;
+}
+
+#bggixzlzwa .gt_bottom_border {
+  border-bottom-style: solid;
+  border-bottom-width: 2px;
+  border-bottom-color: #D3D3D3;
+}
+
+#bggixzlzwa .gt_col_headings {
+  border-top-style: solid;
+  border-top-width: 2px;
+  border-top-color: #D3D3D3;
+  border-bottom-style: solid;
+  border-bottom-width: 2px;
+  border-bottom-color: #D3D3D3;
+  border-left-style: none;
+  border-left-width: 1px;
+  border-left-color: #D3D3D3;
+  border-right-style: none;
+  border-right-width: 1px;
+  border-right-color: #D3D3D3;
+}
+
+#bggixzlzwa .gt_col_heading {
+  color: #333333;
+  background-color: #FFFFFF;
+  font-size: 100%;
+  font-weight: normal;
+  text-transform: inherit;
+  border-left-style: none;
+  border-left-width: 1px;
+  border-left-color: #D3D3D3;
+  border-right-style: none;
+  border-right-width: 1px;
+  border-right-color: #D3D3D3;
+  vertical-align: bottom;
+  padding-top: 5px;
+  padding-bottom: 6px;
+  padding-left: 5px;
+  padding-right: 5px;
+  overflow-x: hidden;
+}
+
+#bggixzlzwa .gt_column_spanner_outer {
+  color: #333333;
+  background-color: #FFFFFF;
+  font-size: 100%;
+  font-weight: normal;
+  text-transform: inherit;
+  padding-top: 0;
+  padding-bottom: 0;
+  padding-left: 4px;
+  padding-right: 4px;
+}
+
+#bggixzlzwa .gt_column_spanner_outer:first-child {
+  padding-left: 0;
+}
+
+#bggixzlzwa .gt_column_spanner_outer:last-child {
+  padding-right: 0;
+}
+
+#bggixzlzwa .gt_column_spanner {
+  border-bottom-style: solid;
+  border-bottom-width: 2px;
+  border-bottom-color: #D3D3D3;
+  vertical-align: bottom;
+  padding-top: 5px;
+  padding-bottom: 5px;
+  overflow-x: hidden;
+  display: inline-block;
+  width: 100%;
+}
+
+#bggixzlzwa .gt_spanner_row {
+  border-bottom-style: hidden;
+}
+
+#bggixzlzwa .gt_group_heading {
+  padding-top: 8px;
+  padding-bottom: 8px;
+  padding-left: 5px;
+  padding-right: 5px;
+  color: #333333;
+  background-color: #FFFFFF;
+  font-size: 100%;
+  font-weight: initial;
+  text-transform: inherit;
+  border-top-style: solid;
+  border-top-width: 2px;
+  border-top-color: #D3D3D3;
+  border-bottom-style: solid;
+  border-bottom-width: 2px;
+  border-bottom-color: #D3D3D3;
+  border-left-style: none;
+  border-left-width: 1px;
+  border-left-color: #D3D3D3;
+  border-right-style: none;
+  border-right-width: 1px;
+  border-right-color: #D3D3D3;
+  vertical-align: middle;
+  text-align: left;
+}
+
+#bggixzlzwa .gt_empty_group_heading {
+  padding: 0.5px;
+  color: #333333;
+  background-color: #FFFFFF;
+  font-size: 100%;
+  font-weight: initial;
+  border-top-style: solid;
+  border-top-width: 2px;
+  border-top-color: #D3D3D3;
+  border-bottom-style: solid;
+  border-bottom-width: 2px;
+  border-bottom-color: #D3D3D3;
+  vertical-align: middle;
+}
+
+#bggixzlzwa .gt_from_md > :first-child {
+  margin-top: 0;
+}
+
+#bggixzlzwa .gt_from_md > :last-child {
+  margin-bottom: 0;
+}
+
+#bggixzlzwa .gt_row {
+  padding-top: 8px;
+  padding-bottom: 8px;
+  padding-left: 5px;
+  padding-right: 5px;
+  margin: 10px;
+  border-top-style: solid;
+  border-top-width: 1px;
+  border-top-color: #D3D3D3;
+  border-left-style: none;
+  border-left-width: 1px;
+  border-left-color: #D3D3D3;
+  border-right-style: none;
+  border-right-width: 1px;
+  border-right-color: #D3D3D3;
+  vertical-align: middle;
+  overflow-x: hidden;
+}
+
+#bggixzlzwa .gt_stub {
+  color: #333333;
+  background-color: #FFFFFF;
+  font-size: 100%;
+  font-weight: initial;
+  text-transform: inherit;
+  border-right-style: solid;
+  border-right-width: 2px;
+  border-right-color: #D3D3D3;
+  padding-left: 5px;
+  padding-right: 5px;
+}
+
+#bggixzlzwa .gt_stub_row_group {
+  color: #333333;
+  background-color: #FFFFFF;
+  font-size: 100%;
+  font-weight: initial;
+  text-transform: inherit;
+  border-right-style: solid;
+  border-right-width: 2px;
+  border-right-color: #D3D3D3;
+  padding-left: 5px;
+  padding-right: 5px;
+  vertical-align: top;
+}
+
+#bggixzlzwa .gt_row_group_first td {
+  border-top-width: 2px;
+}
+
+#bggixzlzwa .gt_row_group_first th {
+  border-top-width: 2px;
+}
+
+#bggixzlzwa .gt_summary_row {
+  color: #333333;
+  background-color: #FFFFFF;
+  text-transform: inherit;
+  padding-top: 8px;
+  padding-bottom: 8px;
+  padding-left: 5px;
+  padding-right: 5px;
+}
+
+#bggixzlzwa .gt_first_summary_row {
+  border-top-style: solid;
+  border-top-color: #D3D3D3;
+}
+
+#bggixzlzwa .gt_first_summary_row.thick {
+  border-top-width: 2px;
+}
+
+#bggixzlzwa .gt_last_summary_row {
+  padding-top: 8px;
+  padding-bottom: 8px;
+  padding-left: 5px;
+  padding-right: 5px;
+  border-bottom-style: solid;
+  border-bottom-width: 2px;
+  border-bottom-color: #D3D3D3;
+}
+
+#bggixzlzwa .gt_grand_summary_row {
+  color: #333333;
+  background-color: #FFFFFF;
+  text-transform: inherit;
+  padding-top: 8px;
+  padding-bottom: 8px;
+  padding-left: 5px;
+  padding-right: 5px;
+}
+
+#bggixzlzwa .gt_first_grand_summary_row {
+  padding-top: 8px;
+  padding-bottom: 8px;
+  padding-left: 5px;
+  padding-right: 5px;
+  border-top-style: double;
+  border-top-width: 6px;
+  border-top-color: #D3D3D3;
+}
+
+#bggixzlzwa .gt_last_grand_summary_row_top {
+  padding-top: 8px;
+  padding-bottom: 8px;
+  padding-left: 5px;
+  padding-right: 5px;
+  border-bottom-style: double;
+  border-bottom-width: 6px;
+  border-bottom-color: #D3D3D3;
+}
+
+#bggixzlzwa .gt_striped {
+  background-color: rgba(128, 128, 128, 0.05);
+}
+
+#bggixzlzwa .gt_table_body {
+  border-top-style: solid;
+  border-top-width: 2px;
+  border-top-color: #D3D3D3;
+  border-bottom-style: solid;
+  border-bottom-width: 2px;
+  border-bottom-color: #D3D3D3;
+}
+
+#bggixzlzwa .gt_footnotes {
+  color: #333333;
+  background-color: #FFFFFF;
+  border-bottom-style: none;
+  border-bottom-width: 2px;
+  border-bottom-color: #D3D3D3;
+  border-left-style: none;
+  border-left-width: 2px;
+  border-left-color: #D3D3D3;
+  border-right-style: none;
+  border-right-width: 2px;
+  border-right-color: #D3D3D3;
+}
+
+#bggixzlzwa .gt_footnote {
+  margin: 0px;
+  font-size: 90%;
+  padding-top: 4px;
+  padding-bottom: 4px;
+  padding-left: 5px;
+  padding-right: 5px;
+}
+
+#bggixzlzwa .gt_sourcenotes {
+  color: #333333;
+  background-color: #FFFFFF;
+  border-bottom-style: none;
+  border-bottom-width: 2px;
+  border-bottom-color: #D3D3D3;
+  border-left-style: none;
+  border-left-width: 2px;
+  border-left-color: #D3D3D3;
+  border-right-style: none;
+  border-right-width: 2px;
+  border-right-color: #D3D3D3;
+}
+
+#bggixzlzwa .gt_sourcenote {
+  font-size: 90%;
+  padding-top: 4px;
+  padding-bottom: 4px;
+  padding-left: 5px;
+  padding-right: 5px;
+}
+
+#bggixzlzwa .gt_left {
+  text-align: left;
+}
+
+#bggixzlzwa .gt_center {
+  text-align: center;
+}
+
+#bggixzlzwa .gt_right {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+#bggixzlzwa .gt_font_normal {
+  font-weight: normal;
+}
+
+#bggixzlzwa .gt_font_bold {
+  font-weight: bold;
+}
+
+#bggixzlzwa .gt_font_italic {
+  font-style: italic;
+}
+
+#bggixzlzwa .gt_super {
+  font-size: 65%;
+}
+
+#bggixzlzwa .gt_footnote_marks {
+  font-size: 75%;
+  vertical-align: 0.4em;
+  position: initial;
+}
+
+#bggixzlzwa .gt_asterisk {
+  font-size: 100%;
+  vertical-align: 0;
+}
+
+#bggixzlzwa .gt_indent_1 {
+  text-indent: 5px;
+}
+
+#bggixzlzwa .gt_indent_2 {
+  text-indent: 10px;
+}
+
+#bggixzlzwa .gt_indent_3 {
+  text-indent: 15px;
+}
+
+#bggixzlzwa .gt_indent_4 {
+  text-indent: 20px;
+}
+
+#bggixzlzwa .gt_indent_5 {
+  text-indent: 25px;
+}
+
+#bggixzlzwa .katex-display {
+  display: inline-flex !important;
+  margin-bottom: 0.75em !important;
+}
+
+#bggixzlzwa div.Reactable > div.rt-table > div.rt-thead > div.rt-tr.rt-tr-group-header > div.rt-th-group:after {
   height: 0px !important;
 }
 </style>
@@ -630,272 +1423,359 @@ converged</code></pre>
 </thead>
 <tbody class="gt_table_body">
 <tr class="gt_group_heading_row odd">
-<td colspan="3" id="Decedent's home" class="gt_group_heading" data-quarto-table-cell-role="th" scope="colgroup">Decedent's home</td>
+<td colspan="3" id="Hospice facility" class="gt_group_heading" data-quarto-table-cell-role="th" scope="colgroup">Hospice facility</td>
 </tr>
 <tr class="gt_row_group_first even">
-<td class="gt_row gt_left" headers="Decedent's home  label">Age, years</td>
-<td class="gt_row gt_center" headers="Decedent's home  estimate"><br>
+<td class="gt_row gt_left" headers="Hospice facility  label">Age (years)</td>
+<td class="gt_row gt_center" headers="Hospice facility  estimate"><br>
 </td>
-<td class="gt_row gt_center" headers="Decedent's home  p.value"><br>
-</td>
-</tr>
-<tr class="odd">
-<td class="gt_row gt_left" headers="Decedent's home  label">&nbsp;&nbsp;&nbsp;&nbsp;20-34</td>
-<td class="gt_row gt_center" headers="Decedent's home  estimate">—</td>
-<td class="gt_row gt_center" headers="Decedent's home  p.value"><br>
-</td>
-</tr>
-<tr class="even">
-<td class="gt_row gt_left" headers="Decedent's home  label">&nbsp;&nbsp;&nbsp;&nbsp;35-49</td>
-<td class="gt_row gt_center" headers="Decedent's home  estimate">1.15 (1.11 to 1.19)</td>
-<td class="gt_row gt_center" headers="Decedent's home  p.value">&lt;0.001</td>
-</tr>
-<tr class="odd">
-<td class="gt_row gt_left" headers="Decedent's home  label">&nbsp;&nbsp;&nbsp;&nbsp;50+</td>
-<td class="gt_row gt_center" headers="Decedent's home  estimate">1.42 (1.36 to 1.47)</td>
-<td class="gt_row gt_center" headers="Decedent's home  p.value">&lt;0.001</td>
-</tr>
-<tr class="even">
-<td class="gt_row gt_left" headers="Decedent's home  label">Sex</td>
-<td class="gt_row gt_center" headers="Decedent's home  estimate"><br>
-</td>
-<td class="gt_row gt_center" headers="Decedent's home  p.value"><br>
+<td class="gt_row gt_center" headers="Hospice facility  p.value"><br>
 </td>
 </tr>
 <tr class="odd">
-<td class="gt_row gt_left" headers="Decedent's home  label">&nbsp;&nbsp;&nbsp;&nbsp;Female</td>
-<td class="gt_row gt_center" headers="Decedent's home  estimate">—</td>
-<td class="gt_row gt_center" headers="Decedent's home  p.value"><br>
+<td class="gt_row gt_left" headers="Hospice facility  label">&nbsp;&nbsp;&nbsp;&nbsp;15-19 years</td>
+<td class="gt_row gt_center" headers="Hospice facility  estimate">—</td>
+<td class="gt_row gt_center" headers="Hospice facility  p.value"><br>
 </td>
 </tr>
 <tr class="even">
-<td class="gt_row gt_left" headers="Decedent's home  label">&nbsp;&nbsp;&nbsp;&nbsp;Male</td>
-<td class="gt_row gt_center" headers="Decedent's home  estimate">1.23 (1.19 to 1.26)</td>
-<td class="gt_row gt_center" headers="Decedent's home  p.value">&lt;0.001</td>
+<td class="gt_row gt_left" headers="Hospice facility  label">&nbsp;&nbsp;&nbsp;&nbsp;20-24 years</td>
+<td class="gt_row gt_center" headers="Hospice facility  estimate">203,745 (77,640 to 534,672)</td>
+<td class="gt_row gt_center" headers="Hospice facility  p.value">&lt;0.001</td>
 </tr>
 <tr class="odd">
-<td class="gt_row gt_left" headers="Decedent's home  label">Hispanic Origin</td>
-<td class="gt_row gt_center" headers="Decedent's home  estimate"><br>
-</td>
-<td class="gt_row gt_center" headers="Decedent's home  p.value"><br>
-</td>
+<td class="gt_row gt_left" headers="Hospice facility  label">&nbsp;&nbsp;&nbsp;&nbsp;25-29 years</td>
+<td class="gt_row gt_center" headers="Hospice facility  estimate">330,533 (157,304 to 694,528)</td>
+<td class="gt_row gt_center" headers="Hospice facility  p.value">&lt;0.001</td>
 </tr>
 <tr class="even">
-<td class="gt_row gt_left" headers="Decedent's home  label">&nbsp;&nbsp;&nbsp;&nbsp;Non-Hispanic</td>
-<td class="gt_row gt_center" headers="Decedent's home  estimate">—</td>
-<td class="gt_row gt_center" headers="Decedent's home  p.value"><br>
-</td>
+<td class="gt_row gt_left" headers="Hospice facility  label">&nbsp;&nbsp;&nbsp;&nbsp;30-34 years</td>
+<td class="gt_row gt_center" headers="Hospice facility  estimate">310,700 (162,494 to 594,082)</td>
+<td class="gt_row gt_center" headers="Hospice facility  p.value">&lt;0.001</td>
 </tr>
 <tr class="odd">
-<td class="gt_row gt_left" headers="Decedent's home  label">&nbsp;&nbsp;&nbsp;&nbsp;Hispanic</td>
-<td class="gt_row gt_center" headers="Decedent's home  estimate">0.48 (0.46 to 0.49)</td>
-<td class="gt_row gt_center" headers="Decedent's home  p.value">&lt;0.001</td>
+<td class="gt_row gt_left" headers="Hospice facility  label">&nbsp;&nbsp;&nbsp;&nbsp;35-39 years</td>
+<td class="gt_row gt_center" headers="Hospice facility  estimate">415,445 (227,106 to 759,975)</td>
+<td class="gt_row gt_center" headers="Hospice facility  p.value">&lt;0.001</td>
 </tr>
 <tr class="even">
-<td class="gt_row gt_left" headers="Decedent's home  label">Race</td>
-<td class="gt_row gt_center" headers="Decedent's home  estimate"><br>
-</td>
-<td class="gt_row gt_center" headers="Decedent's home  p.value"><br>
-</td>
+<td class="gt_row gt_left" headers="Hospice facility  label">&nbsp;&nbsp;&nbsp;&nbsp;40-44 years</td>
+<td class="gt_row gt_center" headers="Hospice facility  estimate">366,360 (206,333 to 650,502)</td>
+<td class="gt_row gt_center" headers="Hospice facility  p.value">&lt;0.001</td>
 </tr>
 <tr class="odd">
-<td class="gt_row gt_left" headers="Decedent's home  label">&nbsp;&nbsp;&nbsp;&nbsp;White</td>
-<td class="gt_row gt_center" headers="Decedent's home  estimate">—</td>
-<td class="gt_row gt_center" headers="Decedent's home  p.value"><br>
-</td>
+<td class="gt_row gt_left" headers="Hospice facility  label">&nbsp;&nbsp;&nbsp;&nbsp;45-49 years</td>
+<td class="gt_row gt_center" headers="Hospice facility  estimate">420,797 (241,952 to 731,839)</td>
+<td class="gt_row gt_center" headers="Hospice facility  p.value">&lt;0.001</td>
 </tr>
 <tr class="even">
-<td class="gt_row gt_left" headers="Decedent's home  label">&nbsp;&nbsp;&nbsp;&nbsp;Black</td>
-<td class="gt_row gt_center" headers="Decedent's home  estimate">0.50 (0.49 to 0.52)</td>
-<td class="gt_row gt_center" headers="Decedent's home  p.value">&lt;0.001</td>
+<td class="gt_row gt_left" headers="Hospice facility  label">&nbsp;&nbsp;&nbsp;&nbsp;50-54 years</td>
+<td class="gt_row gt_center" headers="Hospice facility  estimate">405,679 (239,105 to 688,298)</td>
+<td class="gt_row gt_center" headers="Hospice facility  p.value">&lt;0.001</td>
 </tr>
 <tr class="odd">
-<td class="gt_row gt_left" headers="Decedent's home  label">Urbanization</td>
-<td class="gt_row gt_center" headers="Decedent's home  estimate"><br>
-</td>
-<td class="gt_row gt_center" headers="Decedent's home  p.value"><br>
-</td>
+<td class="gt_row gt_left" headers="Hospice facility  label">&nbsp;&nbsp;&nbsp;&nbsp;55-59 years</td>
+<td class="gt_row gt_center" headers="Hospice facility  estimate">382,210 (223,910 to 652,425)</td>
+<td class="gt_row gt_center" headers="Hospice facility  p.value">&lt;0.001</td>
 </tr>
 <tr class="even">
-<td class="gt_row gt_left" headers="Decedent's home  label">&nbsp;&nbsp;&nbsp;&nbsp;Large Metro</td>
-<td class="gt_row gt_center" headers="Decedent's home  estimate">—</td>
-<td class="gt_row gt_center" headers="Decedent's home  p.value"><br>
-</td>
+<td class="gt_row gt_left" headers="Hospice facility  label">&nbsp;&nbsp;&nbsp;&nbsp;60-64 years</td>
+<td class="gt_row gt_center" headers="Hospice facility  estimate">391,897 (228,748 to 671,408)</td>
+<td class="gt_row gt_center" headers="Hospice facility  p.value">&lt;0.001</td>
 </tr>
 <tr class="odd">
-<td class="gt_row gt_left" headers="Decedent's home  label">&nbsp;&nbsp;&nbsp;&nbsp;Medium Metro</td>
-<td class="gt_row gt_center" headers="Decedent's home  estimate">1.45 (1.41 to 1.49)</td>
-<td class="gt_row gt_center" headers="Decedent's home  p.value">&lt;0.001</td>
+<td class="gt_row gt_left" headers="Hospice facility  label">Sex</td>
+<td class="gt_row gt_center" headers="Hospice facility  estimate"><br>
+</td>
+<td class="gt_row gt_center" headers="Hospice facility  p.value"><br>
+</td>
 </tr>
 <tr class="even">
-<td class="gt_row gt_left" headers="Decedent's home  label">&nbsp;&nbsp;&nbsp;&nbsp;Rural</td>
-<td class="gt_row gt_center" headers="Decedent's home  estimate">1.42 (1.37 to 1.48)</td>
-<td class="gt_row gt_center" headers="Decedent's home  p.value">&lt;0.001</td>
-</tr>
-<tr class="gt_group_heading_row odd">
-<td colspan="3" id="Hospice or Nursing Facility" class="gt_group_heading" data-quarto-table-cell-role="th" scope="colgroup">Hospice or Nursing Facility</td>
-</tr>
-<tr class="gt_row_group_first even">
-<td class="gt_row gt_left" headers="Hospice or Nursing Facility  label">Age, years</td>
-<td class="gt_row gt_center" headers="Hospice or Nursing Facility  estimate"><br>
-</td>
-<td class="gt_row gt_center" headers="Hospice or Nursing Facility  p.value"><br>
+<td class="gt_row gt_left" headers="Hospice facility  label">&nbsp;&nbsp;&nbsp;&nbsp;Female</td>
+<td class="gt_row gt_center" headers="Hospice facility  estimate">—</td>
+<td class="gt_row gt_center" headers="Hospice facility  p.value"><br>
 </td>
 </tr>
 <tr class="odd">
-<td class="gt_row gt_left" headers="Hospice or Nursing Facility  label">&nbsp;&nbsp;&nbsp;&nbsp;20-34</td>
-<td class="gt_row gt_center" headers="Hospice or Nursing Facility  estimate">—</td>
-<td class="gt_row gt_center" headers="Hospice or Nursing Facility  p.value"><br>
-</td>
+<td class="gt_row gt_left" headers="Hospice facility  label">&nbsp;&nbsp;&nbsp;&nbsp;Male</td>
+<td class="gt_row gt_center" headers="Hospice facility  estimate">1.21 (0.79 to 1.85)</td>
+<td class="gt_row gt_center" headers="Hospice facility  p.value">0.38</td>
 </tr>
 <tr class="even">
-<td class="gt_row gt_left" headers="Hospice or Nursing Facility  label">&nbsp;&nbsp;&nbsp;&nbsp;35-49</td>
-<td class="gt_row gt_center" headers="Hospice or Nursing Facility  estimate">1.51 (1.45 to 1.58)</td>
-<td class="gt_row gt_center" headers="Hospice or Nursing Facility  p.value">&lt;0.001</td>
-</tr>
-<tr class="odd">
-<td class="gt_row gt_left" headers="Hospice or Nursing Facility  label">&nbsp;&nbsp;&nbsp;&nbsp;50+</td>
-<td class="gt_row gt_center" headers="Hospice or Nursing Facility  estimate">2.04 (1.96 to 2.13)</td>
-<td class="gt_row gt_center" headers="Hospice or Nursing Facility  p.value">&lt;0.001</td>
-</tr>
-<tr class="even">
-<td class="gt_row gt_left" headers="Hospice or Nursing Facility  label">Sex</td>
-<td class="gt_row gt_center" headers="Hospice or Nursing Facility  estimate"><br>
+<td class="gt_row gt_left" headers="Hospice facility  label">Race</td>
+<td class="gt_row gt_center" headers="Hospice facility  estimate"><br>
 </td>
-<td class="gt_row gt_center" headers="Hospice or Nursing Facility  p.value"><br>
+<td class="gt_row gt_center" headers="Hospice facility  p.value"><br>
 </td>
 </tr>
 <tr class="odd">
-<td class="gt_row gt_left" headers="Hospice or Nursing Facility  label">&nbsp;&nbsp;&nbsp;&nbsp;Female</td>
-<td class="gt_row gt_center" headers="Hospice or Nursing Facility  estimate">—</td>
-<td class="gt_row gt_center" headers="Hospice or Nursing Facility  p.value"><br>
+<td class="gt_row gt_left" headers="Hospice facility  label">&nbsp;&nbsp;&nbsp;&nbsp;Black or African American</td>
+<td class="gt_row gt_center" headers="Hospice facility  estimate">—</td>
+<td class="gt_row gt_center" headers="Hospice facility  p.value"><br>
 </td>
 </tr>
 <tr class="even">
-<td class="gt_row gt_left" headers="Hospice or Nursing Facility  label">&nbsp;&nbsp;&nbsp;&nbsp;Male</td>
-<td class="gt_row gt_center" headers="Hospice or Nursing Facility  estimate">0.97 (0.94 to 0.99)</td>
-<td class="gt_row gt_center" headers="Hospice or Nursing Facility  p.value">0.016</td>
+<td class="gt_row gt_left" headers="Hospice facility  label">&nbsp;&nbsp;&nbsp;&nbsp;White</td>
+<td class="gt_row gt_center" headers="Hospice facility  estimate">0.93 (0.60 to 1.46)</td>
+<td class="gt_row gt_center" headers="Hospice facility  p.value">0.76</td>
 </tr>
 <tr class="odd">
-<td class="gt_row gt_left" headers="Hospice or Nursing Facility  label">Hispanic Origin</td>
-<td class="gt_row gt_center" headers="Hospice or Nursing Facility  estimate"><br>
+<td class="gt_row gt_left" headers="Hospice facility  label">Hispanic origin</td>
+<td class="gt_row gt_center" headers="Hospice facility  estimate"><br>
 </td>
-<td class="gt_row gt_center" headers="Hospice or Nursing Facility  p.value"><br>
+<td class="gt_row gt_center" headers="Hospice facility  p.value"><br>
 </td>
 </tr>
 <tr class="even">
-<td class="gt_row gt_left" headers="Hospice or Nursing Facility  label">&nbsp;&nbsp;&nbsp;&nbsp;Non-Hispanic</td>
-<td class="gt_row gt_center" headers="Hospice or Nursing Facility  estimate">—</td>
-<td class="gt_row gt_center" headers="Hospice or Nursing Facility  p.value"><br>
-</td>
-</tr>
-<tr class="odd">
-<td class="gt_row gt_left" headers="Hospice or Nursing Facility  label">&nbsp;&nbsp;&nbsp;&nbsp;Hispanic</td>
-<td class="gt_row gt_center" headers="Hospice or Nursing Facility  estimate">0.52 (0.50 to 0.55)</td>
-<td class="gt_row gt_center" headers="Hospice or Nursing Facility  p.value">&lt;0.001</td>
-</tr>
-<tr class="even">
-<td class="gt_row gt_left" headers="Hospice or Nursing Facility  label">Race</td>
-<td class="gt_row gt_center" headers="Hospice or Nursing Facility  estimate"><br>
-</td>
-<td class="gt_row gt_center" headers="Hospice or Nursing Facility  p.value"><br>
+<td class="gt_row gt_left" headers="Hospice facility  label">&nbsp;&nbsp;&nbsp;&nbsp;Hispanic or Latino</td>
+<td class="gt_row gt_center" headers="Hospice facility  estimate">—</td>
+<td class="gt_row gt_center" headers="Hospice facility  p.value"><br>
 </td>
 </tr>
 <tr class="odd">
-<td class="gt_row gt_left" headers="Hospice or Nursing Facility  label">&nbsp;&nbsp;&nbsp;&nbsp;White</td>
-<td class="gt_row gt_center" headers="Hospice or Nursing Facility  estimate">—</td>
-<td class="gt_row gt_center" headers="Hospice or Nursing Facility  p.value"><br>
-</td>
+<td class="gt_row gt_left" headers="Hospice facility  label">&nbsp;&nbsp;&nbsp;&nbsp;Not Hispanic or Latino</td>
+<td class="gt_row gt_center" headers="Hospice facility  estimate">1.82 (1.04 to 3.18)</td>
+<td class="gt_row gt_center" headers="Hospice facility  p.value">0.036</td>
 </tr>
 <tr class="even">
-<td class="gt_row gt_left" headers="Hospice or Nursing Facility  label">&nbsp;&nbsp;&nbsp;&nbsp;Black</td>
-<td class="gt_row gt_center" headers="Hospice or Nursing Facility  estimate">0.83 (0.81 to 0.85)</td>
-<td class="gt_row gt_center" headers="Hospice or Nursing Facility  p.value">&lt;0.001</td>
-</tr>
-<tr class="odd">
-<td class="gt_row gt_left" headers="Hospice or Nursing Facility  label">Urbanization</td>
-<td class="gt_row gt_center" headers="Hospice or Nursing Facility  estimate"><br>
+<td class="gt_row gt_left" headers="Hospice facility  label">Urbanization</td>
+<td class="gt_row gt_center" headers="Hospice facility  estimate"><br>
 </td>
-<td class="gt_row gt_center" headers="Hospice or Nursing Facility  p.value"><br>
-</td>
-</tr>
-<tr class="even">
-<td class="gt_row gt_left" headers="Hospice or Nursing Facility  label">&nbsp;&nbsp;&nbsp;&nbsp;Large Metro</td>
-<td class="gt_row gt_center" headers="Hospice or Nursing Facility  estimate">—</td>
-<td class="gt_row gt_center" headers="Hospice or Nursing Facility  p.value"><br>
+<td class="gt_row gt_center" headers="Hospice facility  p.value"><br>
 </td>
 </tr>
 <tr class="odd">
-<td class="gt_row gt_left" headers="Hospice or Nursing Facility  label">&nbsp;&nbsp;&nbsp;&nbsp;Medium Metro</td>
-<td class="gt_row gt_center" headers="Hospice or Nursing Facility  estimate">1.19 (1.15 to 1.22)</td>
-<td class="gt_row gt_center" headers="Hospice or Nursing Facility  p.value">&lt;0.001</td>
+<td class="gt_row gt_left" headers="Hospice facility  label">&nbsp;&nbsp;&nbsp;&nbsp;Large Metro</td>
+<td class="gt_row gt_center" headers="Hospice facility  estimate">—</td>
+<td class="gt_row gt_center" headers="Hospice facility  p.value"><br>
+</td>
 </tr>
 <tr class="even">
-<td class="gt_row gt_left" headers="Hospice or Nursing Facility  label">&nbsp;&nbsp;&nbsp;&nbsp;Rural</td>
-<td class="gt_row gt_center" headers="Hospice or Nursing Facility  estimate">0.89 (0.85 to 0.94)</td>
-<td class="gt_row gt_center" headers="Hospice or Nursing Facility  p.value">&lt;0.001</td>
+<td class="gt_row gt_left" headers="Hospice facility  label">&nbsp;&nbsp;&nbsp;&nbsp;Medium Metro</td>
+<td class="gt_row gt_center" headers="Hospice facility  estimate">0.80 (0.51 to 1.28)</td>
+<td class="gt_row gt_center" headers="Hospice facility  p.value">0.35</td>
+</tr>
+<tr class="odd">
+<td class="gt_row gt_left" headers="Hospice facility  label">&nbsp;&nbsp;&nbsp;&nbsp;Rural</td>
+<td class="gt_row gt_center" headers="Hospice facility  estimate">0.41 (0.22 to 0.74)</td>
+<td class="gt_row gt_center" headers="Hospice facility  p.value">0.003</td>
+</tr>
+<tr class="gt_group_heading_row even">
+<td colspan="3" id="Medical Facility - Inpatient" class="gt_group_heading" data-quarto-table-cell-role="th" scope="colgroup">Medical Facility - Inpatient</td>
+</tr>
+<tr class="gt_row_group_first odd">
+<td class="gt_row gt_left" headers="Medical Facility - Inpatient  label">Age (years)</td>
+<td class="gt_row gt_center" headers="Medical Facility - Inpatient  estimate"><br>
+</td>
+<td class="gt_row gt_center" headers="Medical Facility - Inpatient  p.value"><br>
+</td>
+</tr>
+<tr class="even">
+<td class="gt_row gt_left" headers="Medical Facility - Inpatient  label">&nbsp;&nbsp;&nbsp;&nbsp;15-19 years</td>
+<td class="gt_row gt_center" headers="Medical Facility - Inpatient  estimate">—</td>
+<td class="gt_row gt_center" headers="Medical Facility - Inpatient  p.value"><br>
+</td>
+</tr>
+<tr class="odd">
+<td class="gt_row gt_left" headers="Medical Facility - Inpatient  label">&nbsp;&nbsp;&nbsp;&nbsp;20-24 years</td>
+<td class="gt_row gt_center" headers="Medical Facility - Inpatient  estimate">0.51 (0.09 to 2.98)</td>
+<td class="gt_row gt_center" headers="Medical Facility - Inpatient  p.value">0.45</td>
+</tr>
+<tr class="even">
+<td class="gt_row gt_left" headers="Medical Facility - Inpatient  label">&nbsp;&nbsp;&nbsp;&nbsp;25-29 years</td>
+<td class="gt_row gt_center" headers="Medical Facility - Inpatient  estimate">0.56 (0.10 to 3.13)</td>
+<td class="gt_row gt_center" headers="Medical Facility - Inpatient  p.value">0.51</td>
+</tr>
+<tr class="odd">
+<td class="gt_row gt_left" headers="Medical Facility - Inpatient  label">&nbsp;&nbsp;&nbsp;&nbsp;30-34 years</td>
+<td class="gt_row gt_center" headers="Medical Facility - Inpatient  estimate">0.42 (0.08 to 2.32)</td>
+<td class="gt_row gt_center" headers="Medical Facility - Inpatient  p.value">0.32</td>
+</tr>
+<tr class="even">
+<td class="gt_row gt_left" headers="Medical Facility - Inpatient  label">&nbsp;&nbsp;&nbsp;&nbsp;35-39 years</td>
+<td class="gt_row gt_center" headers="Medical Facility - Inpatient  estimate">0.49 (0.09 to 2.68)</td>
+<td class="gt_row gt_center" headers="Medical Facility - Inpatient  p.value">0.41</td>
+</tr>
+<tr class="odd">
+<td class="gt_row gt_left" headers="Medical Facility - Inpatient  label">&nbsp;&nbsp;&nbsp;&nbsp;40-44 years</td>
+<td class="gt_row gt_center" headers="Medical Facility - Inpatient  estimate">0.42 (0.08 to 2.28)</td>
+<td class="gt_row gt_center" headers="Medical Facility - Inpatient  p.value">0.32</td>
+</tr>
+<tr class="even">
+<td class="gt_row gt_left" headers="Medical Facility - Inpatient  label">&nbsp;&nbsp;&nbsp;&nbsp;45-49 years</td>
+<td class="gt_row gt_center" headers="Medical Facility - Inpatient  estimate">0.40 (0.07 to 2.19)</td>
+<td class="gt_row gt_center" headers="Medical Facility - Inpatient  p.value">0.29</td>
+</tr>
+<tr class="odd">
+<td class="gt_row gt_left" headers="Medical Facility - Inpatient  label">&nbsp;&nbsp;&nbsp;&nbsp;50-54 years</td>
+<td class="gt_row gt_center" headers="Medical Facility - Inpatient  estimate">0.36 (0.07 to 1.96)</td>
+<td class="gt_row gt_center" headers="Medical Facility - Inpatient  p.value">0.24</td>
+</tr>
+<tr class="even">
+<td class="gt_row gt_left" headers="Medical Facility - Inpatient  label">&nbsp;&nbsp;&nbsp;&nbsp;55-59 years</td>
+<td class="gt_row gt_center" headers="Medical Facility - Inpatient  estimate">0.34 (0.06 to 1.82)</td>
+<td class="gt_row gt_center" headers="Medical Facility - Inpatient  p.value">0.21</td>
+</tr>
+<tr class="odd">
+<td class="gt_row gt_left" headers="Medical Facility - Inpatient  label">&nbsp;&nbsp;&nbsp;&nbsp;60-64 years</td>
+<td class="gt_row gt_center" headers="Medical Facility - Inpatient  estimate">0.36 (0.07 to 1.95)</td>
+<td class="gt_row gt_center" headers="Medical Facility - Inpatient  p.value">0.24</td>
+</tr>
+<tr class="even">
+<td class="gt_row gt_left" headers="Medical Facility - Inpatient  label">Sex</td>
+<td class="gt_row gt_center" headers="Medical Facility - Inpatient  estimate"><br>
+</td>
+<td class="gt_row gt_center" headers="Medical Facility - Inpatient  p.value"><br>
+</td>
+</tr>
+<tr class="odd">
+<td class="gt_row gt_left" headers="Medical Facility - Inpatient  label">&nbsp;&nbsp;&nbsp;&nbsp;Female</td>
+<td class="gt_row gt_center" headers="Medical Facility - Inpatient  estimate">—</td>
+<td class="gt_row gt_center" headers="Medical Facility - Inpatient  p.value"><br>
+</td>
+</tr>
+<tr class="even">
+<td class="gt_row gt_left" headers="Medical Facility - Inpatient  label">&nbsp;&nbsp;&nbsp;&nbsp;Male</td>
+<td class="gt_row gt_center" headers="Medical Facility - Inpatient  estimate">0.85 (0.60 to 1.22)</td>
+<td class="gt_row gt_center" headers="Medical Facility - Inpatient  p.value">0.38</td>
+</tr>
+<tr class="odd">
+<td class="gt_row gt_left" headers="Medical Facility - Inpatient  label">Race</td>
+<td class="gt_row gt_center" headers="Medical Facility - Inpatient  estimate"><br>
+</td>
+<td class="gt_row gt_center" headers="Medical Facility - Inpatient  p.value"><br>
+</td>
+</tr>
+<tr class="even">
+<td class="gt_row gt_left" headers="Medical Facility - Inpatient  label">&nbsp;&nbsp;&nbsp;&nbsp;Black or African American</td>
+<td class="gt_row gt_center" headers="Medical Facility - Inpatient  estimate">—</td>
+<td class="gt_row gt_center" headers="Medical Facility - Inpatient  p.value"><br>
+</td>
+</tr>
+<tr class="odd">
+<td class="gt_row gt_left" headers="Medical Facility - Inpatient  label">&nbsp;&nbsp;&nbsp;&nbsp;White</td>
+<td class="gt_row gt_center" headers="Medical Facility - Inpatient  estimate">0.85 (0.57 to 1.26)</td>
+<td class="gt_row gt_center" headers="Medical Facility - Inpatient  p.value">0.42</td>
+</tr>
+<tr class="even">
+<td class="gt_row gt_left" headers="Medical Facility - Inpatient  label">Hispanic origin</td>
+<td class="gt_row gt_center" headers="Medical Facility - Inpatient  estimate"><br>
+</td>
+<td class="gt_row gt_center" headers="Medical Facility - Inpatient  p.value"><br>
+</td>
+</tr>
+<tr class="odd">
+<td class="gt_row gt_left" headers="Medical Facility - Inpatient  label">&nbsp;&nbsp;&nbsp;&nbsp;Hispanic or Latino</td>
+<td class="gt_row gt_center" headers="Medical Facility - Inpatient  estimate">—</td>
+<td class="gt_row gt_center" headers="Medical Facility - Inpatient  p.value"><br>
+</td>
+</tr>
+<tr class="even">
+<td class="gt_row gt_left" headers="Medical Facility - Inpatient  label">&nbsp;&nbsp;&nbsp;&nbsp;Not Hispanic or Latino</td>
+<td class="gt_row gt_center" headers="Medical Facility - Inpatient  estimate">0.62 (0.40 to 0.97)</td>
+<td class="gt_row gt_center" headers="Medical Facility - Inpatient  p.value">0.036</td>
+</tr>
+<tr class="odd">
+<td class="gt_row gt_left" headers="Medical Facility - Inpatient  label">Urbanization</td>
+<td class="gt_row gt_center" headers="Medical Facility - Inpatient  estimate"><br>
+</td>
+<td class="gt_row gt_center" headers="Medical Facility - Inpatient  p.value"><br>
+</td>
+</tr>
+<tr class="even">
+<td class="gt_row gt_left" headers="Medical Facility - Inpatient  label">&nbsp;&nbsp;&nbsp;&nbsp;Large Metro</td>
+<td class="gt_row gt_center" headers="Medical Facility - Inpatient  estimate">—</td>
+<td class="gt_row gt_center" headers="Medical Facility - Inpatient  p.value"><br>
+</td>
+</tr>
+<tr class="odd">
+<td class="gt_row gt_left" headers="Medical Facility - Inpatient  label">&nbsp;&nbsp;&nbsp;&nbsp;Medium Metro</td>
+<td class="gt_row gt_center" headers="Medical Facility - Inpatient  estimate">1.05 (0.70 to 1.57)</td>
+<td class="gt_row gt_center" headers="Medical Facility - Inpatient  p.value">0.83</td>
+</tr>
+<tr class="even">
+<td class="gt_row gt_left" headers="Medical Facility - Inpatient  label">&nbsp;&nbsp;&nbsp;&nbsp;Rural</td>
+<td class="gt_row gt_center" headers="Medical Facility - Inpatient  estimate">1.22 (0.77 to 1.94)</td>
+<td class="gt_row gt_center" headers="Medical Facility - Inpatient  p.value">0.40</td>
 </tr>
 <tr class="gt_group_heading_row odd">
 <td colspan="3" id="Medical Facility - Outpatient or ER" class="gt_group_heading" data-quarto-table-cell-role="th" scope="colgroup">Medical Facility - Outpatient or ER</td>
 </tr>
 <tr class="gt_row_group_first even">
-<td class="gt_row gt_left" headers="Medical Facility - Outpatient or ER  label">Age, years</td>
+<td class="gt_row gt_left" headers="Medical Facility - Outpatient or ER  label">Age (years)</td>
 <td class="gt_row gt_center" headers="Medical Facility - Outpatient or ER  estimate"><br>
 </td>
 <td class="gt_row gt_center" headers="Medical Facility - Outpatient or ER  p.value"><br>
 </td>
 </tr>
 <tr class="odd">
-<td class="gt_row gt_left" headers="Medical Facility - Outpatient or ER  label">&nbsp;&nbsp;&nbsp;&nbsp;20-34</td>
+<td class="gt_row gt_left" headers="Medical Facility - Outpatient or ER  label">&nbsp;&nbsp;&nbsp;&nbsp;15-19 years</td>
 <td class="gt_row gt_center" headers="Medical Facility - Outpatient or ER  estimate">—</td>
 <td class="gt_row gt_center" headers="Medical Facility - Outpatient or ER  p.value"><br>
 </td>
 </tr>
 <tr class="even">
-<td class="gt_row gt_left" headers="Medical Facility - Outpatient or ER  label">&nbsp;&nbsp;&nbsp;&nbsp;35-49</td>
-<td class="gt_row gt_center" headers="Medical Facility - Outpatient or ER  estimate">1.07 (1.01 to 1.14)</td>
-<td class="gt_row gt_center" headers="Medical Facility - Outpatient or ER  p.value">0.031</td>
+<td class="gt_row gt_left" headers="Medical Facility - Outpatient or ER  label">&nbsp;&nbsp;&nbsp;&nbsp;20-24 years</td>
+<td class="gt_row gt_center" headers="Medical Facility - Outpatient or ER  estimate">0.80 (0.06 to 11.6)</td>
+<td class="gt_row gt_center" headers="Medical Facility - Outpatient or ER  p.value">0.87</td>
 </tr>
 <tr class="odd">
-<td class="gt_row gt_left" headers="Medical Facility - Outpatient or ER  label">&nbsp;&nbsp;&nbsp;&nbsp;50+</td>
-<td class="gt_row gt_center" headers="Medical Facility - Outpatient or ER  estimate">1.22 (1.14 to 1.30)</td>
-<td class="gt_row gt_center" headers="Medical Facility - Outpatient or ER  p.value">&lt;0.001</td>
+<td class="gt_row gt_left" headers="Medical Facility - Outpatient or ER  label">&nbsp;&nbsp;&nbsp;&nbsp;25-29 years</td>
+<td class="gt_row gt_center" headers="Medical Facility - Outpatient or ER  estimate">1.79 (0.14 to 22.6)</td>
+<td class="gt_row gt_center" headers="Medical Facility - Outpatient or ER  p.value">0.65</td>
 </tr>
 <tr class="even">
+<td class="gt_row gt_left" headers="Medical Facility - Outpatient or ER  label">&nbsp;&nbsp;&nbsp;&nbsp;30-34 years</td>
+<td class="gt_row gt_center" headers="Medical Facility - Outpatient or ER  estimate">1.66 (0.13 to 20.3)</td>
+<td class="gt_row gt_center" headers="Medical Facility - Outpatient or ER  p.value">0.69</td>
+</tr>
+<tr class="odd">
+<td class="gt_row gt_left" headers="Medical Facility - Outpatient or ER  label">&nbsp;&nbsp;&nbsp;&nbsp;35-39 years</td>
+<td class="gt_row gt_center" headers="Medical Facility - Outpatient or ER  estimate">2.06 (0.17 to 25.0)</td>
+<td class="gt_row gt_center" headers="Medical Facility - Outpatient or ER  p.value">0.57</td>
+</tr>
+<tr class="even">
+<td class="gt_row gt_left" headers="Medical Facility - Outpatient or ER  label">&nbsp;&nbsp;&nbsp;&nbsp;40-44 years</td>
+<td class="gt_row gt_center" headers="Medical Facility - Outpatient or ER  estimate">1.59 (0.13 to 19.3)</td>
+<td class="gt_row gt_center" headers="Medical Facility - Outpatient or ER  p.value">0.71</td>
+</tr>
+<tr class="odd">
+<td class="gt_row gt_left" headers="Medical Facility - Outpatient or ER  label">&nbsp;&nbsp;&nbsp;&nbsp;45-49 years</td>
+<td class="gt_row gt_center" headers="Medical Facility - Outpatient or ER  estimate">1.69 (0.14 to 20.5)</td>
+<td class="gt_row gt_center" headers="Medical Facility - Outpatient or ER  p.value">0.68</td>
+</tr>
+<tr class="even">
+<td class="gt_row gt_left" headers="Medical Facility - Outpatient or ER  label">&nbsp;&nbsp;&nbsp;&nbsp;50-54 years</td>
+<td class="gt_row gt_center" headers="Medical Facility - Outpatient or ER  estimate">1.66 (0.14 to 20.0)</td>
+<td class="gt_row gt_center" headers="Medical Facility - Outpatient or ER  p.value">0.69</td>
+</tr>
+<tr class="odd">
+<td class="gt_row gt_left" headers="Medical Facility - Outpatient or ER  label">&nbsp;&nbsp;&nbsp;&nbsp;55-59 years</td>
+<td class="gt_row gt_center" headers="Medical Facility - Outpatient or ER  estimate">1.73 (0.14 to 20.7)</td>
+<td class="gt_row gt_center" headers="Medical Facility - Outpatient or ER  p.value">0.67</td>
+</tr>
+<tr class="even">
+<td class="gt_row gt_left" headers="Medical Facility - Outpatient or ER  label">&nbsp;&nbsp;&nbsp;&nbsp;60-64 years</td>
+<td class="gt_row gt_center" headers="Medical Facility - Outpatient or ER  estimate">1.60 (0.13 to 19.3)</td>
+<td class="gt_row gt_center" headers="Medical Facility - Outpatient or ER  p.value">0.71</td>
+</tr>
+<tr class="odd">
 <td class="gt_row gt_left" headers="Medical Facility - Outpatient or ER  label">Sex</td>
 <td class="gt_row gt_center" headers="Medical Facility - Outpatient or ER  estimate"><br>
 </td>
 <td class="gt_row gt_center" headers="Medical Facility - Outpatient or ER  p.value"><br>
 </td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td class="gt_row gt_left" headers="Medical Facility - Outpatient or ER  label">&nbsp;&nbsp;&nbsp;&nbsp;Female</td>
 <td class="gt_row gt_center" headers="Medical Facility - Outpatient or ER  estimate">—</td>
 <td class="gt_row gt_center" headers="Medical Facility - Outpatient or ER  p.value"><br>
 </td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td class="gt_row gt_left" headers="Medical Facility - Outpatient or ER  label">&nbsp;&nbsp;&nbsp;&nbsp;Male</td>
-<td class="gt_row gt_center" headers="Medical Facility - Outpatient or ER  estimate">1.04 (1.00 to 1.09)</td>
-<td class="gt_row gt_center" headers="Medical Facility - Outpatient or ER  p.value">0.062</td>
-</tr>
-<tr class="odd">
-<td class="gt_row gt_left" headers="Medical Facility - Outpatient or ER  label">Hispanic Origin</td>
-<td class="gt_row gt_center" headers="Medical Facility - Outpatient or ER  estimate"><br>
-</td>
-<td class="gt_row gt_center" headers="Medical Facility - Outpatient or ER  p.value"><br>
-</td>
-</tr>
-<tr class="even">
-<td class="gt_row gt_left" headers="Medical Facility - Outpatient or ER  label">&nbsp;&nbsp;&nbsp;&nbsp;Non-Hispanic</td>
-<td class="gt_row gt_center" headers="Medical Facility - Outpatient or ER  estimate">—</td>
-<td class="gt_row gt_center" headers="Medical Facility - Outpatient or ER  p.value"><br>
-</td>
-</tr>
-<tr class="odd">
-<td class="gt_row gt_left" headers="Medical Facility - Outpatient or ER  label">&nbsp;&nbsp;&nbsp;&nbsp;Hispanic</td>
-<td class="gt_row gt_center" headers="Medical Facility - Outpatient or ER  estimate">0.68 (0.63 to 0.73)</td>
-<td class="gt_row gt_center" headers="Medical Facility - Outpatient or ER  p.value">&lt;0.001</td>
+<td class="gt_row gt_center" headers="Medical Facility - Outpatient or ER  estimate">1.23 (0.79 to 1.90)</td>
+<td class="gt_row gt_center" headers="Medical Facility - Outpatient or ER  p.value">0.36</td>
 </tr>
 <tr class="even">
 <td class="gt_row gt_left" headers="Medical Facility - Outpatient or ER  label">Race</td>
@@ -905,38 +1785,194 @@ converged</code></pre>
 </td>
 </tr>
 <tr class="odd">
-<td class="gt_row gt_left" headers="Medical Facility - Outpatient or ER  label">&nbsp;&nbsp;&nbsp;&nbsp;White</td>
+<td class="gt_row gt_left" headers="Medical Facility - Outpatient or ER  label">&nbsp;&nbsp;&nbsp;&nbsp;Black or African American</td>
 <td class="gt_row gt_center" headers="Medical Facility - Outpatient or ER  estimate">—</td>
 <td class="gt_row gt_center" headers="Medical Facility - Outpatient or ER  p.value"><br>
 </td>
 </tr>
 <tr class="even">
-<td class="gt_row gt_left" headers="Medical Facility - Outpatient or ER  label">&nbsp;&nbsp;&nbsp;&nbsp;Black</td>
-<td class="gt_row gt_center" headers="Medical Facility - Outpatient or ER  estimate">1.30 (1.24 to 1.36)</td>
-<td class="gt_row gt_center" headers="Medical Facility - Outpatient or ER  p.value">&lt;0.001</td>
+<td class="gt_row gt_left" headers="Medical Facility - Outpatient or ER  label">&nbsp;&nbsp;&nbsp;&nbsp;White</td>
+<td class="gt_row gt_center" headers="Medical Facility - Outpatient or ER  estimate">0.73 (0.46 to 1.17)</td>
+<td class="gt_row gt_center" headers="Medical Facility - Outpatient or ER  p.value">0.19</td>
 </tr>
 <tr class="odd">
-<td class="gt_row gt_left" headers="Medical Facility - Outpatient or ER  label">Urbanization</td>
+<td class="gt_row gt_left" headers="Medical Facility - Outpatient or ER  label">Hispanic origin</td>
 <td class="gt_row gt_center" headers="Medical Facility - Outpatient or ER  estimate"><br>
 </td>
 <td class="gt_row gt_center" headers="Medical Facility - Outpatient or ER  p.value"><br>
 </td>
 </tr>
 <tr class="even">
-<td class="gt_row gt_left" headers="Medical Facility - Outpatient or ER  label">&nbsp;&nbsp;&nbsp;&nbsp;Large Metro</td>
+<td class="gt_row gt_left" headers="Medical Facility - Outpatient or ER  label">&nbsp;&nbsp;&nbsp;&nbsp;Hispanic or Latino</td>
 <td class="gt_row gt_center" headers="Medical Facility - Outpatient or ER  estimate">—</td>
 <td class="gt_row gt_center" headers="Medical Facility - Outpatient or ER  p.value"><br>
 </td>
 </tr>
 <tr class="odd">
-<td class="gt_row gt_left" headers="Medical Facility - Outpatient or ER  label">&nbsp;&nbsp;&nbsp;&nbsp;Medium Metro</td>
-<td class="gt_row gt_center" headers="Medical Facility - Outpatient or ER  estimate">1.16 (1.11 to 1.22)</td>
-<td class="gt_row gt_center" headers="Medical Facility - Outpatient or ER  p.value">&lt;0.001</td>
+<td class="gt_row gt_left" headers="Medical Facility - Outpatient or ER  label">&nbsp;&nbsp;&nbsp;&nbsp;Not Hispanic or Latino</td>
+<td class="gt_row gt_center" headers="Medical Facility - Outpatient or ER  estimate">1.53 (0.86 to 2.74)</td>
+<td class="gt_row gt_center" headers="Medical Facility - Outpatient or ER  p.value">0.15</td>
 </tr>
 <tr class="even">
+<td class="gt_row gt_left" headers="Medical Facility - Outpatient or ER  label">Urbanization</td>
+<td class="gt_row gt_center" headers="Medical Facility - Outpatient or ER  estimate"><br>
+</td>
+<td class="gt_row gt_center" headers="Medical Facility - Outpatient or ER  p.value"><br>
+</td>
+</tr>
+<tr class="odd">
+<td class="gt_row gt_left" headers="Medical Facility - Outpatient or ER  label">&nbsp;&nbsp;&nbsp;&nbsp;Large Metro</td>
+<td class="gt_row gt_center" headers="Medical Facility - Outpatient or ER  estimate">—</td>
+<td class="gt_row gt_center" headers="Medical Facility - Outpatient or ER  p.value"><br>
+</td>
+</tr>
+<tr class="even">
+<td class="gt_row gt_left" headers="Medical Facility - Outpatient or ER  label">&nbsp;&nbsp;&nbsp;&nbsp;Medium Metro</td>
+<td class="gt_row gt_center" headers="Medical Facility - Outpatient or ER  estimate">0.73 (0.45 to 1.18)</td>
+<td class="gt_row gt_center" headers="Medical Facility - Outpatient or ER  p.value">0.20</td>
+</tr>
+<tr class="odd">
 <td class="gt_row gt_left" headers="Medical Facility - Outpatient or ER  label">&nbsp;&nbsp;&nbsp;&nbsp;Rural</td>
-<td class="gt_row gt_center" headers="Medical Facility - Outpatient or ER  estimate">0.95 (0.88 to 1.04)</td>
-<td class="gt_row gt_center" headers="Medical Facility - Outpatient or ER  p.value">0.26</td>
+<td class="gt_row gt_center" headers="Medical Facility - Outpatient or ER  estimate">0.55 (0.31 to 0.99)</td>
+<td class="gt_row gt_center" headers="Medical Facility - Outpatient or ER  p.value">0.047</td>
+</tr>
+<tr class="gt_group_heading_row even">
+<td colspan="3" id="Nursing home/long term care" class="gt_group_heading" data-quarto-table-cell-role="th" scope="colgroup">Nursing home/long term care</td>
+</tr>
+<tr class="gt_row_group_first odd">
+<td class="gt_row gt_left" headers="Nursing home/long term care  label">Age (years)</td>
+<td class="gt_row gt_center" headers="Nursing home/long term care  estimate"><br>
+</td>
+<td class="gt_row gt_center" headers="Nursing home/long term care  p.value"><br>
+</td>
+</tr>
+<tr class="even">
+<td class="gt_row gt_left" headers="Nursing home/long term care  label">&nbsp;&nbsp;&nbsp;&nbsp;15-19 years</td>
+<td class="gt_row gt_center" headers="Nursing home/long term care  estimate">—</td>
+<td class="gt_row gt_center" headers="Nursing home/long term care  p.value"><br>
+</td>
+</tr>
+<tr class="odd">
+<td class="gt_row gt_left" headers="Nursing home/long term care  label">&nbsp;&nbsp;&nbsp;&nbsp;20-24 years</td>
+<td class="gt_row gt_center" headers="Nursing home/long term care  estimate">80,101 (28,352 to 226,310)</td>
+<td class="gt_row gt_center" headers="Nursing home/long term care  p.value">&lt;0.001</td>
+</tr>
+<tr class="even">
+<td class="gt_row gt_left" headers="Nursing home/long term care  label">&nbsp;&nbsp;&nbsp;&nbsp;25-29 years</td>
+<td class="gt_row gt_center" headers="Nursing home/long term care  estimate">170,740 (83,100 to 350,806)</td>
+<td class="gt_row gt_center" headers="Nursing home/long term care  p.value">&lt;0.001</td>
+</tr>
+<tr class="odd">
+<td class="gt_row gt_left" headers="Nursing home/long term care  label">&nbsp;&nbsp;&nbsp;&nbsp;30-34 years</td>
+<td class="gt_row gt_center" headers="Nursing home/long term care  estimate">175,772 (95,539 to 323,384)</td>
+<td class="gt_row gt_center" headers="Nursing home/long term care  p.value">&lt;0.001</td>
+</tr>
+<tr class="even">
+<td class="gt_row gt_left" headers="Nursing home/long term care  label">&nbsp;&nbsp;&nbsp;&nbsp;35-39 years</td>
+<td class="gt_row gt_center" headers="Nursing home/long term care  estimate">187,703 (102,927 to 342,306)</td>
+<td class="gt_row gt_center" headers="Nursing home/long term care  p.value">&lt;0.001</td>
+</tr>
+<tr class="odd">
+<td class="gt_row gt_left" headers="Nursing home/long term care  label">&nbsp;&nbsp;&nbsp;&nbsp;40-44 years</td>
+<td class="gt_row gt_center" headers="Nursing home/long term care  estimate">182,323 (104,552 to 317,944)</td>
+<td class="gt_row gt_center" headers="Nursing home/long term care  p.value">&lt;0.001</td>
+</tr>
+<tr class="even">
+<td class="gt_row gt_left" headers="Nursing home/long term care  label">&nbsp;&nbsp;&nbsp;&nbsp;45-49 years</td>
+<td class="gt_row gt_center" headers="Nursing home/long term care  estimate">172,308 (98,005 to 302,945)</td>
+<td class="gt_row gt_center" headers="Nursing home/long term care  p.value">&lt;0.001</td>
+</tr>
+<tr class="odd">
+<td class="gt_row gt_left" headers="Nursing home/long term care  label">&nbsp;&nbsp;&nbsp;&nbsp;50-54 years</td>
+<td class="gt_row gt_center" headers="Nursing home/long term care  estimate">175,082 (102,875 to 297,973)</td>
+<td class="gt_row gt_center" headers="Nursing home/long term care  p.value">&lt;0.001</td>
+</tr>
+<tr class="even">
+<td class="gt_row gt_left" headers="Nursing home/long term care  label">&nbsp;&nbsp;&nbsp;&nbsp;55-59 years</td>
+<td class="gt_row gt_center" headers="Nursing home/long term care  estimate">182,194 (107,611 to 308,470)</td>
+<td class="gt_row gt_center" headers="Nursing home/long term care  p.value">&lt;0.001</td>
+</tr>
+<tr class="odd">
+<td class="gt_row gt_left" headers="Nursing home/long term care  label">&nbsp;&nbsp;&nbsp;&nbsp;60-64 years</td>
+<td class="gt_row gt_center" headers="Nursing home/long term care  estimate">203,767 (121,143 to 342,745)</td>
+<td class="gt_row gt_center" headers="Nursing home/long term care  p.value">&lt;0.001</td>
+</tr>
+<tr class="even">
+<td class="gt_row gt_left" headers="Nursing home/long term care  label">Sex</td>
+<td class="gt_row gt_center" headers="Nursing home/long term care  estimate"><br>
+</td>
+<td class="gt_row gt_center" headers="Nursing home/long term care  p.value"><br>
+</td>
+</tr>
+<tr class="odd">
+<td class="gt_row gt_left" headers="Nursing home/long term care  label">&nbsp;&nbsp;&nbsp;&nbsp;Female</td>
+<td class="gt_row gt_center" headers="Nursing home/long term care  estimate">—</td>
+<td class="gt_row gt_center" headers="Nursing home/long term care  p.value"><br>
+</td>
+</tr>
+<tr class="even">
+<td class="gt_row gt_left" headers="Nursing home/long term care  label">&nbsp;&nbsp;&nbsp;&nbsp;Male</td>
+<td class="gt_row gt_center" headers="Nursing home/long term care  estimate">1.00 (0.66 to 1.51)</td>
+<td class="gt_row gt_center" headers="Nursing home/long term care  p.value">&gt;0.99</td>
+</tr>
+<tr class="odd">
+<td class="gt_row gt_left" headers="Nursing home/long term care  label">Race</td>
+<td class="gt_row gt_center" headers="Nursing home/long term care  estimate"><br>
+</td>
+<td class="gt_row gt_center" headers="Nursing home/long term care  p.value"><br>
+</td>
+</tr>
+<tr class="even">
+<td class="gt_row gt_left" headers="Nursing home/long term care  label">&nbsp;&nbsp;&nbsp;&nbsp;Black or African American</td>
+<td class="gt_row gt_center" headers="Nursing home/long term care  estimate">—</td>
+<td class="gt_row gt_center" headers="Nursing home/long term care  p.value"><br>
+</td>
+</tr>
+<tr class="odd">
+<td class="gt_row gt_left" headers="Nursing home/long term care  label">&nbsp;&nbsp;&nbsp;&nbsp;White</td>
+<td class="gt_row gt_center" headers="Nursing home/long term care  estimate">0.90 (0.58 to 1.41)</td>
+<td class="gt_row gt_center" headers="Nursing home/long term care  p.value">0.66</td>
+</tr>
+<tr class="even">
+<td class="gt_row gt_left" headers="Nursing home/long term care  label">Hispanic origin</td>
+<td class="gt_row gt_center" headers="Nursing home/long term care  estimate"><br>
+</td>
+<td class="gt_row gt_center" headers="Nursing home/long term care  p.value"><br>
+</td>
+</tr>
+<tr class="odd">
+<td class="gt_row gt_left" headers="Nursing home/long term care  label">&nbsp;&nbsp;&nbsp;&nbsp;Hispanic or Latino</td>
+<td class="gt_row gt_center" headers="Nursing home/long term care  estimate">—</td>
+<td class="gt_row gt_center" headers="Nursing home/long term care  p.value"><br>
+</td>
+</tr>
+<tr class="even">
+<td class="gt_row gt_left" headers="Nursing home/long term care  label">&nbsp;&nbsp;&nbsp;&nbsp;Not Hispanic or Latino</td>
+<td class="gt_row gt_center" headers="Nursing home/long term care  estimate">1.26 (0.74 to 2.15)</td>
+<td class="gt_row gt_center" headers="Nursing home/long term care  p.value">0.40</td>
+</tr>
+<tr class="odd">
+<td class="gt_row gt_left" headers="Nursing home/long term care  label">Urbanization</td>
+<td class="gt_row gt_center" headers="Nursing home/long term care  estimate"><br>
+</td>
+<td class="gt_row gt_center" headers="Nursing home/long term care  p.value"><br>
+</td>
+</tr>
+<tr class="even">
+<td class="gt_row gt_left" headers="Nursing home/long term care  label">&nbsp;&nbsp;&nbsp;&nbsp;Large Metro</td>
+<td class="gt_row gt_center" headers="Nursing home/long term care  estimate">—</td>
+<td class="gt_row gt_center" headers="Nursing home/long term care  p.value"><br>
+</td>
+</tr>
+<tr class="odd">
+<td class="gt_row gt_left" headers="Nursing home/long term care  label">&nbsp;&nbsp;&nbsp;&nbsp;Medium Metro</td>
+<td class="gt_row gt_center" headers="Nursing home/long term care  estimate">0.90 (0.56 to 1.44)</td>
+<td class="gt_row gt_center" headers="Nursing home/long term care  p.value">0.66</td>
+</tr>
+<tr class="even">
+<td class="gt_row gt_left" headers="Nursing home/long term care  label">&nbsp;&nbsp;&nbsp;&nbsp;Rural</td>
+<td class="gt_row gt_center" headers="Nursing home/long term care  estimate">0.81 (0.47 to 1.40)</td>
+<td class="gt_row gt_center" headers="Nursing home/long term care  p.value">0.45</td>
 </tr>
 </tbody><tfoot>
 <tr class="gt_sourcenotes odd">
